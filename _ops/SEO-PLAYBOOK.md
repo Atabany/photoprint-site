@@ -339,3 +339,15 @@ replaced). `data-os` now only orders them (Google Play first on Android where th
 phones also opens with the print-studio film under the headline (720 px copy), and the site went live before Google had
 approved the Android release, at the owner's word.
 
+
+## 2026-11-29 — locket guide corrected for shipped iPhone cut shapes
+
+Editorial choice: improve an existing guide because the public iPhone 1.14.0 release now supports cut shapes, contradicting the guide's old rectangle-only claim. No new guide URL. Updated direct answer, Circle/Oval/Heart controls, Diameter, See actual size availability, Add nearby sizes, Page → Cut guides, the oval diagram, matching visible/schema FAQ, metadata, directory and llms facts. Kept the maker-template fallback, paper proof and actual-size checks. Verified the 15 × 20 mm worked example independently: 1.5 × 2 cm, 0.591 × 0.787 in, ceil(pixel dimensions at 300 PPI) 178 × 237. Both store badges and existing campaign tags preserved.
+
+Sources checked November 29: Apple public lookup confirms live 1.14.0 release notes and first-output/three-layout allowance, weekly/yearly/lifetime Pro. App PhotoShape.swift, PhotoDetailView.swift, ActualSizeView.swift and NearbySizesView.swift verify controls and limitations. Astley Clarke replacement-photo instructions confirm individual insert variation and trimming; Adobe's current Actual size instructions confirm no scaling; Apple photo-printing documentation checked via its indexed official regional guide after the generic page returned 429.
+
+Atomic rating refresh completed across all configured Apple storefronts: 4.67 average from 12 ratings, displayed 4.7; replaces 5.0/8 checked November 15. Updated shared rating blocks, homepage schema, About and llms facts. This is a rating observation, not download or revenue attribution.
+
+Reporting read from signed-in native Chrome: GSC Web October 31–November 27 (28-day filter and chart dates verified), 9 clicks, rounded 1.54K impressions, 0.6% CTR, position 20.9; last update 2.5 hours ago. Visible query impressions: multiple pictures on one page 21; print size calculator 19; wallet size photos 11; wallet size from phone 10. Earlier reports use different/overlapping windows; no causal uplift inferred. ASC aggregate First-Time Downloads August 30–November 27: 674. This broad window is not comparable to prior website campaign totals and does not establish website attribution. Fresh comparable campaign/proceeds figures and Bing outcome not yet verified; missing data is not zero.
+
+Pre-publication checks: python3 _ops/validate.py PASS (31 pages); git diff --check clean; actual rendered 1280 px desktop and 390 px mobile with JavaScript disabled: no horizontal page overflow, diagram and images load, contents anchors and tracked CTA retained. Mobile home/About/directory rating layout also checked. Publication/deployment/live checks and IndexNow outcome will be appended after completion.
