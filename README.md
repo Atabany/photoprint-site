@@ -31,7 +31,7 @@ Validate: `python3 _ops/validate.py`. Preview: `python3 -m http.server 8766`. Pu
 ## Asset sources
 
 App icon: PhotoPrint/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png.
-Screens: marketing/releases/1.1/raw/phone-preview.png, marketing/releases/1.4/raw/phone-passport.png and phone-id-crop.png. Demo images, including the fictional portrait, are marketing assets.
+Screens: marketing/releases/1.1/raw/phone-preview.png, marketing/releases/1.4/raw/phone-passport.png and phone-id-crop.png. Home "Shapes, frames and a second try" (2026-12-03): iPhone 17 Pro simulator captures of the 1.15.0 app, resized to 660 × 1434 WebP: `cut-shapes.webp` (`-seed-demo -shape heart -present photo`), `see-it-framed.webp` (`-seed-demo -present framed -frame oak -frame-scene shelf`), `free-reprint.webp` (`-seed-demo -outputs-used 1 -free-sheet-age <minutes> -present export`). Demo images, including the fictional portrait, are marketing assets.
 Hero animation/poster: PhotoPrint/Resources/Onboarding/onboarding-loop-light.mp4 and onboarding-poster-light.png, authored in tools/Motion (Remotion). Source checkout had updated onboarding artwork when copied on 2026-10-03.
 App Store badge: Apple's original SVG from https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg, reused unmodified from the owner's Photo Cleaner site.
 
