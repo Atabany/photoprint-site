@@ -3,7 +3,7 @@
 > iPhone, iPad and Android app for printing photos at exact physical sizes. Official App Store listing: https://apps.apple.com/app/id6808903369 · Google Play listing: https://play.google.com/store/apps/details?id=com.atabany.photoprint
 
 ## Product facts
-- App Store rating: 4.7 average from 12 ratings worldwide (checked 1 December 2026).
+- App Store rating: 4.4 average from 13 ratings worldwide (checked 6 December 2026).
 - iOS / iPadOS 17 or later, and Android 8.0 or later (Google Play, since November 2026). AirPrint (Android: the system print service), PDF, or 4 × 6 JPEG sheet export for a photo lab or store kiosk. Photo Print creates the file; it does not place print orders. Lab charges are separate.
 - Photo sizes in inches, centimetres and millimetres. A4, US Letter and 4 × 6 paper.
 - Photos that cannot fit are reported rather than shrunk.
@@ -16,18 +16,27 @@
 - Free printer test-sheet PDFs are available on the website. The free in-app printer check is available now in Settings → Check your printer’s size.
 
 ## Official pages
+- [Full AI & search reference (llms-full.txt)](https://usephotoprint.com/llms-full.txt)
 - [Product](https://usephotoprint.com/)
 - [About the app and author](https://usephotoprint.com/about.html)
 - [Support](https://usephotoprint.com/support.html)
 - [Privacy](https://usephotoprint.com/privacy.html)
 
 ## Free browser tools
+- [Passport & visa photo size finder](https://usephotoprint.com/passport-photo-size-checker.html): searchable 20+ country directory with exact mm/in dimensions, 300 PPI pixels and copies per 4 × 6, A4 or US Letter sheet.
+- [Locket, heart & circle photo sizer](https://usephotoprint.com/locket-photo-size-calculator.html): exact mm/in cut-shape calculator for heart, circle, oval and rounded lockets or ornaments, with ±1 and ±2 mm nearby sizes and 300 PPI targets.
+- [Photo frame & mat size calculator](https://usephotoprint.com/photo-frame-mat-calculator.html): frame inside size, recommended mat border (⅕ shorter side, 2.5–6 cm), 3 mm overlap window opening and 300/200 PPI minimums.
 - [Photo printing tools](https://usephotoprint.com/tools.html): index of the free tools below. They run in the browser, need no account and never upload photos.
 - [Photos per page calculator](https://usephotoprint.com/photos-per-page-calculator.html): how many photos of a size fit on 4 × 6, 5 × 7, A4, US Letter, A5, A6 or Legal paper, with margins, gaps, paper direction and a to-scale preview. Uses Photo Print's own layout rules (checked against the app's code). Examples: six 2 × 2 in or eight 35 × 45 mm (landscape sheet) on borderless 4 × 6; twenty 2 × 2 in on US Letter with ¼ in margins.
 - [Photo print quality checker](https://usephotoprint.com/photo-print-quality-checker.html): choose a photo (opened locally) or type its pixel size, pick a print size, see PPI after cropping, Photo Print's rating (Excellent ≥300, Good ≥200, Fair ≥150, Low below), what the crop removes and the largest size at 300 and 200 PPI.
 - [Photo crop calculator](https://usephotoprint.com/photo-crop-calculator.html): what 4 × 6, 5 × 7, 8 × 10, 3.5 × 5, wallet, 11 × 14, 8.5 × 11, A4 and square prints cut off a photo or a 4:3, 3:2, 16:9, 1:1 or 19.5:9 shape. A 4:3 iPhone photo loses 11.1% to a 4 × 6 print; a 3:2 photo loses none.
 
 ## Printing guides and tools
+- [Best apps to print photos at exact size (iPhone & Android)](https://usephotoprint.com/best-app-to-print-photos-exact-size.html): disclosed comparison of Photo Print, Print to Size, Perfect Print, FreePrints and built-in phone printing.
+- [Print to Size alternative for iPhone, iPad & Android](https://usephotoprint.com/print-to-size-alternative.html): compare cross-platform iOS + Android support, cut shapes, framed previews, 9 passport presets and 300 dpi photo-lab JPEGs.
+- [Print 4 × 6 passport & wallet photos at CVS, Walgreens & Walmart](https://usephotoprint.com/print-passport-wallet-photos-cvs-walgreens-walmart.html): exact 1200 × 1800 px 4 × 6 lab JPEG settings (no border, auto-crop off, ruler check) for US kiosks.
+- [Print 35 × 45 mm passport photos at Boots, dm & European kiosks](https://usephotoprint.com/print-passport-photos-boots-dm-photo-kiosk.html): 6 × 4 / 10 × 15 cm kiosk workflow and the literal 100 × 150 mm scaling check.
+- [How to print heart, circle & oval photos at exact size](https://usephotoprint.com/print-heart-circle-oval-photos.html): exact-mm cut shapes with cut outlines, face centering and nearby sizes for lockets, ornaments and crafts.
 - [How to check a photo’s size on iPhone](https://usephotoprint.com/check-photo-size-iphone.html): Photos → ⓘ or swipe up shows pixels (e.g. 3024 × 4032), MP and file size; pixels ÷ 300 = largest sharp print (10.08 × 13.44 in for 12 MP); the 72 DPI tag and MB are not print sizes; Mac/Windows steps; Photo Print’s See actual size.
 - [How to print a photo at a specific size on iPhone](https://usephotoprint.com/print-photo-specific-size-iphone.html): The Photos app has no print-size field; set any width and height in inches, cm or mm, check A4/Letter fit (8 × 10 in fits Letter, not A4 with normal margins), choose Fill or Fit and print at 100%.
 - [How to print locket photos from iPhone at the right size](https://usephotoprint.com/print-locket-photos-iphone.html): iPhone 1.14.0: choose Circle, Oval or Heart, enter the insert’s dimensions, enable Page → Cut guides, use See actual size on supported screens or Add nearby sizes, then print a measured proof and trim. Standard shapes do not guarantee a particular locket’s fit.

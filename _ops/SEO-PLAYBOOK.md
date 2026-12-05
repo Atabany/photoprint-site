@@ -377,3 +377,26 @@ Finished the step the December 1 run could not: rendered `print-multiple-photos-
 ## 2026-12-03 — home page: cut shapes, See it framed and the 24-hour reprint (owner: "add See it framed, the free reprint and cut shapes to the home page. Go")
 
 1.15.0 is live on the App Store and Google Play. New home section `#shapes-and-frames` before "A closer look": three real app screens (iPhone 17 Pro simulator, 1.15.0 from the app's `main`, demo photos) with captions. Cut shapes: circle, oval, heart, rounded, exact size, cut line. See it framed: frame on a shelf or wall, scale approximate, frame not printed (the app's own wording; no true-size claim). Second try: the same photos printed or saved again free for 24 hours, which is `FreeTier.retryWindow` in the app. The same 24-hour line was added to the free list in Pricing and to the "Is Photo Print free?" FAQ, in the visible answer and its JSON-LD, which match word for word. llms.txt: the shapes line now covers Android 1.15.0, plus a See it framed fact and the 24-hour reprint. Home lastmod 2026-12-03. Checks: validate.py PASS (31 pages), `git diff --check` clean. Rendered with puppeteer at 390 and 1280 px, JavaScript on and off: no sideways scroll, all three images load, the section swipes sideways on phones like "A closer look", and the Pricing list wraps cleanly.
+
+
+## 2026-12-06 — SEO, GEO, 3 new interactive tools & 5 high-intent guides/comparisons
+
+Executed full website Track A overhaul from `../PhotoPrint/docs/growth/2026-12-06-seo-aso-overhaul.md`:
+
+- **Live rating refresh:** `python3 _ops/update_rating.py` fetched all 175 storefronts (0 failed): **4.38 average (4.4★) from 13 ratings worldwide** (`in`, `mx`, `ph`, `sa`, `th`, `tr`, `us`). Applied uniformly across all 39 pages, `about.html`, `index.html` schema, `llms.txt`, and `llms-full.txt`.
+- **Technical SEO & GEO:**
+  - Created `/llms-full.txt` (comprehensive AI/search compendium with canonical product facts, all 9 built-in ID presets, paper/sheet matrix, tools, and guides) and linked it from `/llms.txt`.
+  - Expanded `/robots.txt` with explicit `Allow: /` blocks for `Googlebot`, `Google-Extended`, `bingbot`, `Applebot`, `Applebot-Extended`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`.
+  - Fixed all 7 title (>60c) and meta-description (>155c) length violations (`0` violations across 39 pages); updated `index.html` title/description/MobileApplication schema and `about.html` facts table to include Android 8.0+ and 1.15 features (Cut Shapes, See it framed, 24h free reprint, 300 dpi lab JPEG).
+  - Rendered and wired a `1200×630` Open Graph card (`assets/og-photo-print.png`) across all pages and added the 56×56 app icon beside the hero CTA badges.
+- **3 new local-only interactive browser tools** (generator `_ops/build_growth_tools.py`, verified against `assets/print-math.js` and JS syntax-checked):
+  - `locket-photo-size-calculator.html` (`assets/locket-tool.js`, `ct=tool-locket`)
+  - `passport-photo-size-checker.html` (`assets/passport-tool.js`, `ct=tool-passport-sizes`)
+  - `photo-frame-mat-calculator.html` (`assets/frame-mat-tool.js`, `ct=tool-frame-mat`)
+- **5 new high-buying-intent guides & comparisons** (generator `_ops/build_growth_guides.py`, disclosed developer authorship, `"—"` where unverified, matching visible & JSON-LD FAQs):
+  - `best-app-to-print-photos-exact-size.html` (`ct=guide-best-exact`)
+  - `print-to-size-alternative.html` (`ct=guide-alt-pts`)
+  - `print-passport-wallet-photos-cvs-walgreens-walmart.html` (`ct=guide-us-kiosk`)
+  - `print-passport-photos-boots-dm-photo-kiosk.html` (`ct=guide-eu-kiosk`)
+  - `print-heart-circle-oval-photos.html` (`ct=guide-shapes`)
+- **Validation:** `python3 _ops/validate.py` PASS (39 pages); 16/16 `PrintMath` table parity checks passed; headless Chrome confirmed live SVG & DOM rendering on tools and comparison pages.

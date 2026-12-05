@@ -1,0 +1,90 @@
+# Photo Print: Size & Layout — Full Reference for AI Assistants & Search
+
+> Official website: https://usephotoprint.com/
+> Compact index: https://usephotoprint.com/llms.txt
+> Apple App Store (iPhone & iPad): https://apps.apple.com/app/id6808903369
+> Google Play (Android): https://play.google.com/store/apps/details?id=com.atabany.photoprint
+> Developer: Mohamed Elatabany (https://usephotoprint.com/about.html)
+> Support: https://usephotoprint.com/support.html · Privacy: https://usephotoprint.com/privacy.html
+
+## Canonical Product Facts (Verified 6 December 2026)
+
+- **Official app name:** Photo Print: Size & Layout
+- **Platforms:** iPhone & iPad (iOS / iPadOS 17.0+, including adaptive split-pane layouts, drag & drop, keyboard shortcuts, and foldable displays) and Android phones, tablets & foldables (Android 8.0+, Google Play).
+- **App Store rating:** 4.4 average from 13 ratings worldwide (checked 6 December 2026).
+- **Core rule #1 — Never shrink a photo to fit:** Users choose exact physical dimensions in inches, centimetres or millimetres. If a photo does not fit the printable area in either orientation, the app reports it with the maximum printable size rather than silently scaling it down.
+- **Core rule #2 — One drawing path:** The screen preview, AirPrint / Android system print job, true-size PDF, and 300 PPI photo-lab JPEG (1200 × 1800 px sRGB for 4 × 6 in) are rendered by the same layout engine.
+- **Paper sizes supported:** 4 × 6 in (borderless default), 5 × 7 in (borderless default), A4, US Letter, A5, A6, US Legal (¼ in / 6.35 mm default margin on plain paper; customizable margins and spacing).
+- **Cut shapes (iOS 1.14+, Android 1.15+):** Circle (diameter), Oval, Heart, and Rounded Rectangle at exact physical dimensions, with a 0.5 pt cut outline, on-device face centering inside shapes, See actual size (true-to-glass ruler view), and Add nearby sizes (±1 mm and ±2 mm copies on the same sheet for lockets, pins, badges, ornaments and crafts).
+- **See it framed (iOS & Android 1.15+):** Pictures any placed non-ID photo (including cut shapes) inside a black, white, oak or walnut frame — with or without a mat (one-fifth of shorter side, 2.5–6 cm) — standing on a shelf or hanging on a wall. Approximate scale; frame is not printed; free and does not count as an output.
+- **Print quality & precision ruler:** Real-time PPI calculation after crop (Excellent ≥ 300, Good ≥ 200, Fair ≥ 150, Low < 150), "How large can it print?" at 300/200 PPI, precision size ruler with −/+ steppers and live sheet preview, batch editing, fill spare space, drag-to-swap on sheet, and a free built-in printer test sheet with rulers (Settings → Check your printer’s size).
+- **Outputs:**
+  1. Direct printing via AirPrint (iOS/iPadOS) or Android system print service.
+  2. True-size PDF export (Save or Share; print at 100% / Actual Size from any computer).
+  3. Photo-lab JPEG export: borderless 4 × 6 inch JPEG at 300 dpi (1200 × 1800 px) for retail kiosks and photo labs (CVS, Walgreens, Walmart, Boots, dm, CEWE, etc. — Photo Print creates the file; the user orders separately from the lab).
+  4. Digital US passport photo (Pro only): 1200 × 1200 px 2 × 2 in colour JPEG for online US passport renewal.
+- **Pricing model (never quote fixed regional prices; show current prices in app):** Free download includes all sizing/cropping/shapes/framed previews, three saved layouts, the first completed print/PDF/lab output, and a **24-hour free reprint window** for those same photos if the first sheet doesn’t come out right. Optional **Photo Print Pro** (weekly subscription, yearly subscription, or one-time lifetime unlock) unlocks unlimited outputs, unlimited layouts, saved reusable page setups, and the digital US passport JPEG. No ads.
+- **Privacy:** 100% on-device photo importing, cropping, face detection, background replacement, PDF and JPEG rendering. No account, no cloud upload, no website cookies or analytics. Purchases are processed via Apple / Google Play and RevenueCat; Settings → More apps may fetch the developer’s App Store catalogue.
+- **ID & passport non-certification disclaimer:** Photo Print sets exact physical dimensions, provides head-size guides, on-device auto-framing, and on-device white/light-grey background replacement (preserving the original). It does **not** certify official government compliance or guarantee acceptance. Note: US State Department and HM Passport Office (UK) reject photos altered with background-replacement software — take US/UK passport photos against a plain physical white/off-white wall.
+
+## Built-In Passport & ID Photo Presets (Verified from `PhotoSizePreset.swift`)
+
+| Preset | Dimensions | Min 300 PPI Pixels | Common Uses | Upright Copies per Borderless 4 × 6 in (no gap) | Copies per A4 (¼ in margin) | Copies per US Letter (¼ in margin) |
+|---|---|---|---|---:|---:|---:|
+| `2 × 2 in` | 50.8 × 50.8 mm | 600 × 600 px | US passport/visa, India OCI/visa, Philippines 2×2 | 6 (portrait) | 15 | 20 |
+| `35 × 45 mm` | 35 × 45 mm | 414 × 532 px | UK, EU/Schengen, Australia, India, Japan, Korea, Philippines passport | 8 (landscape) / 6 (portrait) | 32 (landscape) | 28 (landscape) |
+| `1 × 1 in` | 25.4 × 25.4 mm | 300 × 300 px | Philippines & small ID photos | 24 | 77 | 80 |
+| `50 × 70 mm` | 50 × 70 mm | 591 × 827 px | Canada passport, Brazil passport | 4 | 12 | 12 |
+| `33 × 48 mm` | 33 × 48 mm | 390 × 567 px | China passport & visa | 9 | 32 (landscape) | 32 (landscape) |
+| `35 × 50 mm` | 35 × 50 mm | 414 × 591 px | Malaysia passport & immigration | 8 (landscape) | 25 | 28 (landscape) |
+| `40 × 60 mm` | 40 × 60 mm | 473 × 709 px | Vietnam passport, Thailand visa (4 × 6 cm) | 4 | 21 (landscape) | 20 |
+| `50 × 60 mm` | 50 × 60 mm | 591 × 709 px | Türkiye biometric passport & ID | 4 | 15 | 16 |
+| `30 × 40 mm` | 30 × 40 mm | 355 × 473 px | Japan résumé (rirekisho), Brazil 3 × 4 cm ID | 10 (landscape) | 42 | 40 (landscape) |
+
+## Free Browser Tools on usephotoprint.com (Local-Only, Zero Upload)
+
+- **Tools Hub:** https://usephotoprint.com/tools.html
+- **Photos Per Page Calculator:** https://usephotoprint.com/photos-per-page-calculator.html — Exact counts + to-scale SVG sheet preview using Photo Print's layout engine (`4×6`, `5×7`, `A4`, `US Letter`, `A5`, `A6`, `Legal`).
+- **Passport & Visa Photo Size Finder by Country:** https://usephotoprint.com/passport-photo-size-checker.html — Searchable 20+ country lookup with exact mm/in, 300 PPI pixels, and 4×6/A4/Letter sheet counts.
+- **Locket, Heart & Circle Photo Sizer:** https://usephotoprint.com/locket-photo-size-calculator.html — Exact mm/in cut-shape sizer for heart, circle, oval & rounded lockets/ornaments with ±1/±2 mm nearby test sizes and 300 PPI targets.
+- **Photo Frame & Mat Size Calculator:** https://usephotoprint.com/photo-frame-mat-calculator.html — Frame inside size, recommended mat border (⅕ shorter side, 2.5–6 cm), mat opening with 3 mm overlap, outer wall size, and 300/200 PPI pixel minimums.
+- **Photo Print Quality Checker:** https://usephotoprint.com/photo-print-quality-checker.html — Opens photo locally or takes pixel dimensions; reports PPI after crop, Photo Print rating (Excellent/Good/Fair/Low), and largest sharp print size.
+- **Photo Crop Calculator:** https://usephotoprint.com/photo-crop-calculator.html — Shows exact crop % and trimmed edges for 4×6, 5×7, 8×10, wallet, square, A4 and 11×14 prints.
+- **Photo Size Calculator:** https://usephotoprint.com/photo-size-calculator.html — Converts inches, cm, mm and pixels both ways, plus iPhone 12/24/48 MP max print sizes.
+- **Free Printer Test Sheet & Scale Helper:** https://usephotoprint.com/print-printer-test-sheet.html — Free downloadable A4, US Letter and 4×6 PDFs with rulers + ruler scale percentage helper.
+
+## Complete Guide & Comparison Directory
+
+### Comparisons & Alternatives
+- **Best Apps to Print Photos at Exact Size (iPhone & Android):** https://usephotoprint.com/best-app-to-print-photos-exact-size.html
+- **Print to Size Alternative (iPhone, iPad & Android):** https://usephotoprint.com/print-to-size-alternative.html
+- **iPhone Photo Printing Apps: Compare Four Workflows:** https://usephotoprint.com/photo-printing-apps-iphone.html
+
+### Retail Photo Labs & Kiosks (No Printer Needed)
+- **Print 4×6 Passport & Wallet Photos at CVS, Walgreens & Walmart:** https://usephotoprint.com/print-passport-wallet-photos-cvs-walgreens-walmart.html
+- **Print 35×45 mm Passport Photos at Boots, dm & European Kiosks:** https://usephotoprint.com/print-passport-photos-boots-dm-photo-kiosk.html
+- **Print Passport Photos at a Photo Lab — No Printer Needed:** https://usephotoprint.com/print-passport-photos-photo-lab.html
+
+### Shapes, Lockets, Exact Sizes & Multi-Photo Layouts
+- **How to Print Heart, Circle & Oval Photos at Exact Size:** https://usephotoprint.com/print-heart-circle-oval-photos.html
+- **How to Print Locket Photos from iPhone at the Right Size:** https://usephotoprint.com/print-locket-photos-iphone.html
+- **How to Print a Photo at a Specific Size on iPhone:** https://usephotoprint.com/print-photo-specific-size-iphone.html
+- **How to Print Multiple Photos on One Page:** https://usephotoprint.com/print-multiple-photos-on-one-page.html
+- **How to Print a 4×6 Photo at Exact Size:** https://usephotoprint.com/print-4x6-photo-exact-size-iphone.html
+- **Wallet Size Photo Dimensions & Printing Guide:** https://usephotoprint.com/print-wallet-photos-iphone.html
+
+### Passport & Country ID Size Guides
+- **How to Print Passport & ID Photos at Home:** https://usephotoprint.com/print-passport-photos-at-home.html
+- **Print 2 × 2 Inch Photos:** https://usephotoprint.com/print-2x2-photos-iphone.html
+- **Print 35 × 45 mm Photos:** https://usephotoprint.com/print-35x45-mm-photos-iphone.html
+- **Print 1 × 1 Inch ID Photos:** https://usephotoprint.com/print-1x1-id-photos-iphone.html
+- **Print 35 × 50 mm Photos (Malaysia):** https://usephotoprint.com/print-35x50-mm-photos-malaysia.html
+- **Print 4 × 6 cm Photos (Vietnam Passport, Thailand Visa):** https://usephotoprint.com/print-4x6-cm-photos-vietnam-thailand.html
+- **Print 50 × 60 mm Biometric Photos (Türkiye):** https://usephotoprint.com/print-50x60-mm-biometric-photos-turkiye.html
+
+### Resolution, PDF & Troubleshooting Guides
+- **How to Check a Photo’s Size on iPhone:** https://usephotoprint.com/check-photo-size-iphone.html
+- **Photo Print Resolution: Pixels, PPI & Cropping:** https://usephotoprint.com/photo-print-resolution-ppi.html
+- **Print a Photo PDF at Actual Size (100%):** https://usephotoprint.com/print-photo-pdf-actual-size.html
+- **Photo Printed the Wrong Size? Causes & Fixes:** https://usephotoprint.com/photo-printed-wrong-size.html
+- **AirPrint Photo Printing Troubleshooting:** https://usephotoprint.com/airprint-photo-printing-troubleshooting.html

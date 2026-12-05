@@ -1,8 +1,8 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://usephotoprint.com/about.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/airprint-photo-printing-troubleshooting.html</loc>
@@ -10,11 +10,11 @@
   </url>
   <url>
     <loc>https://usephotoprint.com/guides.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/photo-print-resolution-ppi.html</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://usephotoprint.com/photo-printed-wrong-size.html</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/photo-printing-apps-iphone.html</loc>
@@ -50,11 +50,11 @@
   </url>
   <url>
     <loc>https://usephotoprint.com/print-4x6-cm-photos-vietnam-thailand.html</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/print-4x6-photo-exact-size-iphone.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/print-50x60-mm-biometric-photos-turkiye.html</loc>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://usephotoprint.com/print-passport-photos-at-home.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/print-passport-photos-photo-lab.html</loc>
@@ -86,17 +86,23 @@
   </url>
   <url>
     <loc>https://usephotoprint.com/privacy.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/support.html</loc>
     <lastmod>2026-10-22</lastmod>
   </url>
-  <url><loc>https://usephotoprint.com/print-locket-photos-iphone.html</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://usephotoprint.com/print-photo-specific-size-iphone.html</loc><lastmod>2026-11-04</lastmod></url>
+  <url>
+    <loc>https://usephotoprint.com/print-locket-photos-iphone.html</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://usephotoprint.com/print-photo-specific-size-iphone.html</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
   <url>
     <loc>https://usephotoprint.com/tools.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/photos-per-page-calculator.html</loc>
@@ -113,5 +119,37 @@
   <url>
     <loc>https://usephotoprint.com/check-photo-size-iphone.html</loc>
     <lastmod>2026-11-15</lastmod>
+  </url>
+  <url>
+    <loc>https://usephotoprint.com/locket-photo-size-calculator.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://usephotoprint.com/passport-photo-size-checker.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://usephotoprint.com/photo-frame-mat-calculator.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://usephotoprint.com/best-app-to-print-photos-exact-size.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://usephotoprint.com/print-passport-wallet-photos-cvs-walgreens-walmart.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://usephotoprint.com/print-passport-photos-boots-dm-photo-kiosk.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://usephotoprint.com/print-to-size-alternative.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://usephotoprint.com/print-heart-circle-oval-photos.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

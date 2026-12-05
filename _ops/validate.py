@@ -64,11 +64,11 @@ for url in urls:
  if path not in pages:errors.append(f'sitemap points to missing page: {url}')
 if len(urls)!=len(pages)-('404.html' in pages):errors.append('sitemap and page counts differ')
 for url in re.findall(r'\]\((https://[^)]+)\)',(ROOT/'llms.txt').read_text()):
- if url.startswith(BASE) and (url.removeprefix(BASE) or 'index.html') not in pages:errors.append(f'llms.txt missing page {url}')
+ if url.startswith(BASE) and not (ROOT/(url.removeprefix(BASE) or 'index.html')).exists():errors.append(f'llms.txt missing page {url}')
 # Search crawlers must be able to access the guide directory.
 from urllib.robotparser import RobotFileParser
 policy=RobotFileParser();policy.parse((ROOT/'robots.txt').read_text().splitlines())
-for bot in ['Googlebot','bingbot','OAI-SearchBot','Claude-SearchBot','Claude-User']:
+for bot in ['Googlebot','Google-Extended','bingbot','Applebot','OAI-SearchBot','GPTBot','ClaudeBot','Claude-SearchBot','Claude-User','PerplexityBot']:
  if not policy.can_fetch(bot,BASE+'guides.html'):errors.append(f'robots blocks {bot}')
 # Download links require the real account token and an Apple-supported campaign label.
 from urllib.parse import parse_qs
@@ -111,6 +111,7 @@ for f in ROOT.glob('*.html'):
  if '<aside class="guide-cta">' in t and 'class="qr-card"' not in t:errors.append(f'{f.name}: call to action without the QR card'+fix)
  if 'for iPhone &amp; iPad.' in t:errors.append(f'{f.name}: footer still says iPhone & iPad only'+fix)
 get=ROOT/'get/index.html'
+if not (ROOT/'llms-full.txt').exists():errors.append('llms-full.txt is missing')
 if not get.exists():errors.append('get/index.html (the QR codes open it) is missing')
 else:
  for a in re.findall(r'(?:src|href)="(/assets/[^"?]+)',get.read_text()):

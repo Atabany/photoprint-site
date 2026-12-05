@@ -1,7 +1,7 @@
 {
- "count": 12,
- "average": 4.67,
- "checked": "2026-12-01",
+ "count": 13,
+ "average": 4.38,
+ "checked": "2026-12-06",
  "storefronts": {
   "in": {
    "count": 1,
@@ -28,8 +28,8 @@
    "average": 5
   },
   "us": {
-   "count": 3,
-   "average": 5
+   "count": 4,
+   "average": 4
   }
  }
 }
