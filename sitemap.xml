@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://usephotoprint.com/about.html</loc>
     <lastmod>2026-12-06</lastmod>
@@ -15,6 +15,14 @@
   <url>
     <loc>https://usephotoprint.com/</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://usephotoprint.com/de/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://usephotoprint.com/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://usephotoprint.com/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usephotoprint.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usephotoprint.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://usephotoprint.com/ar/" />
   </url>
   <url>
     <loc>https://usephotoprint.com/photo-print-resolution-ppi.html</loc>
@@ -26,7 +34,7 @@
   </url>
   <url>
     <loc>https://usephotoprint.com/photo-printing-apps-iphone.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/photo-size-calculator.html</loc>
@@ -175,25 +183,73 @@
   <url>
     <loc>https://usephotoprint.com/de/</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://usephotoprint.com/de/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://usephotoprint.com/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://usephotoprint.com/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usephotoprint.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usephotoprint.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://usephotoprint.com/ar/" />
   </url>
   <url>
     <loc>https://usephotoprint.com/es/</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://usephotoprint.com/de/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://usephotoprint.com/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://usephotoprint.com/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usephotoprint.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usephotoprint.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://usephotoprint.com/ar/" />
   </url>
   <url>
     <loc>https://usephotoprint.com/pt-br/</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://usephotoprint.com/de/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://usephotoprint.com/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://usephotoprint.com/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usephotoprint.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usephotoprint.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://usephotoprint.com/ar/" />
   </url>
   <url>
     <loc>https://usephotoprint.com/fr/</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://usephotoprint.com/de/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://usephotoprint.com/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://usephotoprint.com/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usephotoprint.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usephotoprint.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://usephotoprint.com/ar/" />
   </url>
   <url>
     <loc>https://usephotoprint.com/ja/</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://usephotoprint.com/de/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://usephotoprint.com/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://usephotoprint.com/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usephotoprint.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usephotoprint.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://usephotoprint.com/ar/" />
   </url>
   <url>
     <loc>https://usephotoprint.com/ar/</loc>
     <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://usephotoprint.com/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://usephotoprint.com/de/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://usephotoprint.com/es/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://usephotoprint.com/pt-br/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://usephotoprint.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usephotoprint.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://usephotoprint.com/ar/" />
   </url>
 </urlset>
