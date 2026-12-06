@@ -29,6 +29,7 @@
 - [Privacy](https://usephotoprint.com/privacy.html)
 
 ## Free browser tools
+- [See it framed — wall & shelf photo preview](https://usephotoprint.com/see-it-framed-preview.html): interactive local-only browser version of Photo Print's See it framed feature — drop any photo, choose exact size & cut shape (rectangle, circle, oval, heart, rounded), black/white/oak/walnut/no frame, mat toggle, and shelf or wall room scale.
 - [Passport & visa photo size finder](https://usephotoprint.com/passport-photo-size-checker.html): searchable 20+ country directory with exact mm/in dimensions, 300 PPI pixels and copies per 4 × 6, A4 or US Letter sheet.
 - [Locket, heart & circle photo sizer](https://usephotoprint.com/locket-photo-size-calculator.html): exact mm/in cut-shape calculator for heart, circle, oval and rounded lockets or ornaments, with ±1 and ±2 mm nearby sizes and 300 PPI targets.
 - [Photo frame & mat size calculator](https://usephotoprint.com/photo-frame-mat-calculator.html): frame inside size, recommended mat border (⅕ shorter side, 2.5–6 cm), 3 mm overlap window opening and 300/200 PPI minimums.
