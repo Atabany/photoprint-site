@@ -73,3 +73,9 @@
 The printer-test-sheet guide includes a local-only print-scale helper: measured ruler length / labelled length × 100. It diagnoses one measured length and does not certify printer accuracy or ID acceptance.
 
 The photo-lab sheet is exactly 4 × 6 inches (101.6 × 152.4 mm); a service may label this 10 × 15 cm. The photo-lab guide explains how to check actual dimensions and avoid resizing to literal 100 × 150 mm.
+- [Printing guides directory](https://usephotoprint.com/guides.html): Full index of exact-size, passport, kiosk and troubleshooting guides.
+- [Photo Print Size Chart & Aspect Ratio Matcher](https://usephotoprint.com/photo-print-size-chart.html): Interactive 20-size chart in inches, cm and mm with 300 PPI pixels, camera crop loss and sheet counts.
+- [Print Photos at Exact Size on Android](https://usephotoprint.com/print-photos-exact-size-android.html): Exact mm/cm/inch layouts, PDFs and 300 dpi lab JPEGs on Android phones, tablets and foldables.
+- [US Online Passport Renewal Photo Guide (1200×1200 JPEG)](https://usephotoprint.com/us-online-passport-renewal-photo-guide.html): Official MyTravelGov pixel & background rules plus clean square JPEG export.
+- [Print UK Passport & Licence Photos (35×45 mm)](https://usephotoprint.com/print-uk-passport-photo-35x45-mm.html): HM Passport Office 35×45 mm sizing, head guide, and 6- or 8-up 6×4 sheets at home or Boots.
+- [Print Polaroid, Instax Mini & Bullet-Journal Photos](https://usephotoprint.com/print-polaroid-mini-journal-photos.html): Exact mm sizes for Instax Mini, Square, Polaroid and journal tiles on 4×6, A4 or sticker paper.

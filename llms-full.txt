@@ -100,3 +100,12 @@
 - **Français (FR/BE/CH/CA):** https://usephotoprint.com/fr/
 - **日本語 (Japan):** https://usephotoprint.com/ja/
 - **العربية (Arabic RTL):** https://usephotoprint.com/ar/
+
+## Wave 3 Guides & Additional Tools (Added 6 December 2026)
+- **All Printing Guides Hub:** https://usephotoprint.com/guides.html
+- **See It Framed Interactive Browser Preview:** https://usephotoprint.com/see-it-framed-preview.html — Preview any photo or cut shape in black, white, oak or walnut frames (with or without a mat) on a real shelf or wall, 100% locally.
+- **Photo Print Size Chart & Aspect Ratio Matcher:** https://usephotoprint.com/photo-print-size-chart.html — Interactive 20-size reference chart (inches/cm/mm, 300 PPI pixels, 4:3 vs 3:2 crop loss, 4×6/A4/Letter counts).
+- **Print Photos at Exact Size on Android:** https://usephotoprint.com/print-photos-exact-size-android.html — Solving Google Photos / Samsung Gallery scaling on Android 8.0+, tablets and foldables.
+- **US Online Passport Renewal Photo Guide (1200 × 1200 JPEG):** https://usephotoprint.com/us-online-passport-renewal-photo-guide.html — Official MyTravelGov pixel/background requirements & on-device 1200 × 1200 JPEG export.
+- **Print UK Passport & Driving Licence Photos (35 × 45 mm):** https://usephotoprint.com/print-uk-passport-photo-35x45-mm.html — HM Passport Office rules, 6- or 8-up 6 × 4 sheets for home or UK photo kiosks.
+- **Print Polaroid, Instax Mini & Bullet-Journal Photos:** https://usephotoprint.com/print-polaroid-mini-journal-photos.html — Exact mm dimensions for Instax Mini (46×62 / 54×86 mm), Square, Polaroid and journal/scrapbook tiles.
