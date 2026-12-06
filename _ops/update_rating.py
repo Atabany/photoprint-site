@@ -73,14 +73,16 @@ def after_badges(s, pos):
 def apply(data):
     line, fact, schema = render(data)
     block = f'<!--app-rating-->{line}<!--/app-rating-->'
-    for page in sorted(ROOT.glob('*.html')):
+    locale_pages = [ROOT / d / 'index.html' for d in ('de', 'es', 'pt-br', 'fr', 'ja', 'ar') if (ROOT / d / 'index.html').exists()]
+    for page in sorted(ROOT.glob('*.html')) + locale_pages:
         s = original = page.read_text()
         # First run: a marker after every CTA row that holds an App Store badge.
         def mark(m):
             tail = s[m.end():m.end() + 20]
             return m.group(0) if tail.startswith('<!--app-rating-->') else m.group(0) + block
         s = re.sub(r'<div class="cta-row">.*?</div>', mark, s, flags=re.S)
-        if page.name != 'index.html':
+        is_root_index = (page == ROOT / 'index.html')
+        if not is_root_index:
             # Guides whose call to action is a bare badge link, outside a CTA row.
             def mark_link(m):
                 before = s[:m.start()]
@@ -90,7 +92,7 @@ def apply(data):
                 return m.group(0) + block
             # The App Store badge together with the Google Play badge beside it.
             s = re.sub(r'<a class="store" [^>]*>.*?</a>(?:\s*<a class="store store-play" [^>]*>.*?</a>)?', mark_link, s, flags=re.S)
-        if page.name == 'index.html':
+        if is_root_index:
             # The final call to action: right after its badge link, once.
             m = re.search(r'<section class="final-cta">.*?<a class="store" [^>]*>.*?</a>', s, flags=re.S)
             end = after_badges(s, m.end()) if m else 0
@@ -105,7 +107,7 @@ def apply(data):
                 s = s.replace('<tr><th scope="row">Photo processing</th>', row + '<tr><th scope="row">Photo processing</th>', 1)
             if not fact:
                 s = re.sub(r'<tr><th scope="row">App Store rating</th>.*?</tr>', '', s)
-        if page.name == 'index.html':
+        if is_root_index:
             def patch(m):
                 graph = json.loads(m.group(1))
                 for node in graph.get('@graph', [graph]):

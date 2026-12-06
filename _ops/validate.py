@@ -31,13 +31,16 @@ class Page(HTMLParser):
   if tag=='title':self.in_title=False
   if tag=='script' and self.in_json:
    self.data.append(json.loads(self.buffer));self.in_json=False
+LOCALE_DIRS = ('de', 'es', 'pt-br', 'fr', 'ja', 'ar')
 pages={}
-for p in ROOT.glob('*.html'):
+all_html = sorted(ROOT.glob('*.html')) + [ROOT / d / 'index.html' for d in LOCALE_DIRS if (ROOT / d / 'index.html').exists()]
+for p in all_html:
+ rel = p.relative_to(ROOT).as_posix()
  q=Page()
  try:q.feed(p.read_text())
- except Exception as e:errors.append(f'{p.name}: parse error {e}')
- pages[p.name]=q
- if 'pending Apple review' in p.read_text() and '1.4.1' in p.read_text():errors.append(f'{p.name}: printer check 1.4.1 is released; remove outdated pending-review copy')
+ except Exception as e:errors.append(f'{rel}: parse error {e}')
+ pages[rel]=q
+ if 'pending Apple review' in p.read_text() and '1.4.1' in p.read_text():errors.append(f'{rel}: printer check 1.4.1 is released; remove outdated pending-review copy')
 titles=[q.title for q in pages.values()]
 if len(set(titles))!=len(titles):errors.append('duplicate page titles')
 for name,q in pages.items():
@@ -46,13 +49,14 @@ for name,q in pages.items():
  require(q.h1==1,'needs exactly one H1')
  require(bool(q.title),'missing title')
  require(len(q.description)==1 and bool(q.description[0]),'missing/duplicate description')
- expected=BASE+('' if name=='index.html' else name)
+ expected=BASE+('' if name=='index.html' else (name.removesuffix('index.html') if name.endswith('/index.html') else name))
  require(q.canonical==[expected],f'canonical must be {expected}')
  require(bool(q.data),'missing JSON-LD')
  for raw in q.links+q.assets:
   u=urlsplit(raw)
   if u.scheme or u.netloc:continue
   target=unquote(u.path).lstrip('/') or name
+  if target.endswith('/'):target=target+'index.html'
   p=ROOT/target
   require(p.exists(),f'missing local target {raw}')
   if u.fragment and target in pages:require(unquote(u.fragment) in pages[target].ids,f'missing anchor {raw}')
@@ -61,10 +65,14 @@ for name,q in pages.items():
  if name!='404.html':require(expected in urls,'missing sitemap entry')
 for url in urls:
  path=url.removeprefix(BASE) or 'index.html'
+ if path.endswith('/'):path=path+'index.html'
  if path not in pages:errors.append(f'sitemap points to missing page: {url}')
 if len(urls)!=len(pages)-('404.html' in pages):errors.append('sitemap and page counts differ')
 for url in re.findall(r'\]\((https://[^)]+)\)',(ROOT/'llms.txt').read_text()):
- if url.startswith(BASE) and not (ROOT/(url.removeprefix(BASE) or 'index.html')).exists():errors.append(f'llms.txt missing page {url}')
+ if url.startswith(BASE):
+  rel=url.removeprefix(BASE) or 'index.html'
+  if rel.endswith('/'):rel=rel+'index.html'
+  if not (ROOT/rel).exists():errors.append(f'llms.txt missing page {url}')
 # Search crawlers must be able to access the guide directory.
 from urllib.robotparser import RobotFileParser
 policy=RobotFileParser();policy.parse((ROOT/'robots.txt').read_text().splitlines())
@@ -83,13 +91,14 @@ for name,q in pages.items():
 rating_file=ROOT/'_ops/rating.json'
 if rating_file.exists():
  rating=json.loads(rating_file.read_text())
- blocks={b for f in ROOT.glob('*.html') for b in re.findall(r'<!--app-rating-->(.*?)<!--/app-rating-->',f.read_text(),re.S)}
+ blocks={b for f in all_html for b in re.findall(r'<!--app-rating-->(.*?)<!--/app-rating-->',f.read_text(),re.S)}
  if len(blocks)>1:errors.append('App Store rating differs between pages; run python3 _ops/update_rating.py --apply')
  if rating['count']>=5 and f"rated by {rating['count']} users" not in ''.join(blocks):errors.append('App Store rating does not match _ops/rating.json')
- for f in ROOT.glob('*.html'):
+ for f in all_html:
+  rel = f.relative_to(ROOT).as_posix()
   t=f.read_text()
-  if 'class="store"' in t and '<!--app-rating-->' not in t:errors.append(f'{f.name}: App Store badge without the rating line; run python3 _ops/update_rating.py --apply')
-  if t.count('<!--app-rating-->')!=len(re.findall(r'<a class="store" href="https://apps',t)) and f.name!='index.html':errors.append(f'{f.name}: one rating line per App Store badge expected')
+  if 'class="store"' in t and '<!--app-rating-->' not in t:errors.append(f'{rel}: App Store badge without the rating line; run python3 _ops/update_rating.py --apply')
+  if t.count('<!--app-rating-->')!=len(re.findall(r'<a class="store" href="https://apps',t)) and rel!='index.html':errors.append(f'{rel}: one rating line per App Store badge expected')
 # Owner rule (2026-11-26): every visitor sees both store badges; data-os may order them, never hide one.
 css=(ROOT/'assets/style.css').read_text()
 def hides_a_badge(sel):
@@ -102,14 +111,15 @@ def hides_a_badge(sel):
 if any(hides_a_badge(sel) for sels,body in re.findall(r'([^{}]+)\{([^{}]*)\}',css) if re.search(r'display:\s*none|visibility:\s*hidden',body) for sel in sels.split(',')):errors.append('assets/style.css: a store badge is hidden by device (data-os); every visitor sees both')
 # Store links for every device (_ops/get_app.py): the OS flag, the script, the header group, a Google Play badge
 # beside every App Store badge, and the QR code for computers.
-for f in ROOT.glob('*.html'):
+for f in all_html:
+ rel = f.relative_to(ROOT).as_posix()
  t=f.read_text();fix='; run python3 _ops/get_app.py'
- if "setAttribute('data-os'" not in t:errors.append(f'{f.name}: no data-os flag in <head>'+fix)
- if 'assets/get-app.js' not in t:errors.append(f'{f.name}: assets/get-app.js not loaded'+fix)
- if 'class="get-app"' not in t:errors.append(f'{f.name}: header has no store group'+fix)
- if len(re.findall(r'<a class="store" href="https://apps',t))!=len(re.findall(r'<a class="store store-play" href="https://play\.google\.com/',t)):errors.append(f'{f.name}: every App Store badge needs its Google Play badge'+fix)
- if '<aside class="guide-cta">' in t and 'class="qr-card"' not in t:errors.append(f'{f.name}: call to action without the QR card'+fix)
- if 'for iPhone &amp; iPad.' in t:errors.append(f'{f.name}: footer still says iPhone & iPad only'+fix)
+ if "setAttribute('data-os'" not in t:errors.append(f'{rel}: no data-os flag in <head>'+fix)
+ if 'assets/get-app.js' not in t:errors.append(f'{rel}: assets/get-app.js not loaded'+fix)
+ if 'class="get-app"' not in t:errors.append(f'{rel}: header has no store group'+fix)
+ if len(re.findall(r'<a class="store" href="https://apps',t))!=len(re.findall(r'<a class="store store-play" href="https://play\.google\.com/',t)):errors.append(f'{rel}: every App Store badge needs its Google Play badge'+fix)
+ if '<aside class="guide-cta">' in t and 'class="qr-card"' not in t:errors.append(f'{rel}: call to action without the QR card'+fix)
+ if 'for iPhone &amp; iPad.' in t:errors.append(f'{rel}: footer still says iPhone & iPad only'+fix)
 get=ROOT/'get/index.html'
 if not (ROOT/'llms-full.txt').exists():errors.append('llms-full.txt is missing')
 if not get.exists():errors.append('get/index.html (the QR codes open it) is missing')

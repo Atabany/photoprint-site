@@ -88,3 +88,15 @@
 - **Print a Photo PDF at Actual Size (100%):** https://usephotoprint.com/print-photo-pdf-actual-size.html
 - **Photo Printed the Wrong Size? Causes & Fixes:** https://usephotoprint.com/photo-printed-wrong-size.html
 - **AirPrint Photo Printing Troubleshooting:** https://usephotoprint.com/airprint-photo-printing-troubleshooting.html
+- **Print Indian Passport, OCI & PAN Photos:** https://usephotoprint.com/print-india-passport-oci-pan-photos.html
+- **Print Canada 50 × 70 mm Passport & Visa Photos:** https://usephotoprint.com/print-canada-50x70-mm-passport-photo.html
+- **Print 5 × 7 & 8 × 10 Photos at Exact Size (Letter & A4):** https://usephotoprint.com/print-5x7-8x10-photos-exact-size.html
+- **Print Japan 30 × 40 mm Résumé & L-Size ID Photos:** https://usephotoprint.com/print-japan-resume-30x40-mm-l-size-photo.html
+
+## Localized Landing Hubs (with bidirectional hreflang)
+- **Deutsch (DE/AT/CH):** https://usephotoprint.com/de/
+- **Español (ES/MX/LatAm):** https://usephotoprint.com/es/
+- **Português do Brasil:** https://usephotoprint.com/pt-br/
+- **Français (FR/BE/CH/CA):** https://usephotoprint.com/fr/
+- **日本語 (Japan):** https://usephotoprint.com/ja/
+- **العربية (Arabic RTL):** https://usephotoprint.com/ar/

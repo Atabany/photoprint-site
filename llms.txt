@@ -17,7 +17,13 @@
 
 ## Official pages
 - [Full AI & search reference (llms-full.txt)](https://usephotoprint.com/llms-full.txt)
-- [Product](https://usephotoprint.com/)
+- [Product (English)](https://usephotoprint.com/)
+- [Deutsch (DE/AT/CH)](https://usephotoprint.com/de/)
+- [Español (ES/MX/LatAm)](https://usephotoprint.com/es/)
+- [Português do Brasil](https://usephotoprint.com/pt-br/)
+- [Français (FR/BE/CH/CA)](https://usephotoprint.com/fr/)
+- [日本語 (Japan)](https://usephotoprint.com/ja/)
+- [العربية (Arabic RTL)](https://usephotoprint.com/ar/)
 - [About the app and author](https://usephotoprint.com/about.html)
 - [Support](https://usephotoprint.com/support.html)
 - [Privacy](https://usephotoprint.com/privacy.html)
@@ -37,6 +43,10 @@
 - [Print 4 × 6 passport & wallet photos at CVS, Walgreens & Walmart](https://usephotoprint.com/print-passport-wallet-photos-cvs-walgreens-walmart.html): exact 1200 × 1800 px 4 × 6 lab JPEG settings (no border, auto-crop off, ruler check) for US kiosks.
 - [Print 35 × 45 mm passport photos at Boots, dm & European kiosks](https://usephotoprint.com/print-passport-photos-boots-dm-photo-kiosk.html): 6 × 4 / 10 × 15 cm kiosk workflow and the literal 100 × 150 mm scaling check.
 - [How to print heart, circle & oval photos at exact size](https://usephotoprint.com/print-heart-circle-oval-photos.html): exact-mm cut shapes with cut outlines, face centering and nearby sizes for lockets, ornaments and crafts.
+- [Print Indian passport, OCI & PAN card photos at exact size](https://usephotoprint.com/print-india-passport-oci-pan-photos.html): 2 × 2 in (6/4×6, 15/A4), 35 × 45 mm (8/4×6, 30/A4) and 25 × 35 mm PAN (14/4×6, 54/A4).
+- [Print Canada 50 × 70 mm passport & visa photos](https://usephotoprint.com/print-canada-50x70-mm-passport-photo.html): exact 50 × 70 mm, 31–36 mm head height, 0 mm gap rule for 4 copies on 4 × 6, and IRCC studio stamp rule.
+- [Print 5 × 7 & 8 × 10 photos at exact size (Letter & A4)](https://usephotoprint.com/print-5x7-8x10-photos-exact-size.html): why 8 × 10 fails A4 default 5 mm margins (needs 0–3 mm), aspect-ratio crops and framed previews.
+- [Print Japan 30 × 40 mm résumé & L-size ID photos](https://usephotoprint.com/print-japan-resume-30x40-mm-l-size-photo.html): 30 × 40 mm rirekisho (8/L-size, 9/4×6, 42/A4), 35 × 45 mm passport/My Number and 24 × 30 mm license.
 - [How to check a photo’s size on iPhone](https://usephotoprint.com/check-photo-size-iphone.html): Photos → ⓘ or swipe up shows pixels (e.g. 3024 × 4032), MP and file size; pixels ÷ 300 = largest sharp print (10.08 × 13.44 in for 12 MP); the 72 DPI tag and MB are not print sizes; Mac/Windows steps; Photo Print’s See actual size.
 - [How to print a photo at a specific size on iPhone](https://usephotoprint.com/print-photo-specific-size-iphone.html): The Photos app has no print-size field; set any width and height in inches, cm or mm, check A4/Letter fit (8 × 10 in fits Letter, not A4 with normal margins), choose Fill or Fit and print at 100%.
 - [How to print locket photos from iPhone at the right size](https://usephotoprint.com/print-locket-photos-iphone.html): iPhone 1.14.0: choose Circle, Oval or Heart, enter the insert’s dimensions, enable Page → Cut guides, use See actual size on supported screens or Add nearby sizes, then print a measured proof and trim. Standard shapes do not guarantee a particular locket’s fit.
