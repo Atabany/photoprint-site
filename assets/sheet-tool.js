@@ -78,8 +78,8 @@
     if (!size) { result.innerHTML = '<p>Enter a width and height above zero.</p>'; return; }
     const paperKey = paperSelect.value, paper = M.PAPERS[paperKey];
     const margin = marginSelect.value === 'auto' ? (paper.borderless ? 0 : M.DEFAULT_MARGIN) : parseLength(marginSelect.value);
-    // Automatic = the app's defaults: ID sheets have no gap, everyday layouts 3 mm.
-    const gap = gapSelect.value === 'auto' ? (size.id ? 0 : M.DEFAULT_SPACING) : parseLength(gapSelect.value);
+    const sharedEdge = size.id || (paperKey === 'usLetter' && M.isStandardPrint(size.w, size.h));
+    const gap = gapSelect.value === 'auto' ? (sharedEdge ? 0 : M.DEFAULT_SPACING) : parseLength(gapSelect.value);
     const rotates = turnBox.checked;
     const centers = size.id;
     const orientations = orientSelect.value === 'best' ? ['portrait', 'landscape'] : [orientSelect.value];

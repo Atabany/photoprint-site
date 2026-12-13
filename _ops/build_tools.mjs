@@ -121,7 +121,7 @@ function sheetPage() {
     ['How many passport photos fit on a 4 × 6 sheet?', `Six 2 × 2 in photos. For 35 × 45 mm photos, ${f.p35on4x6.portrait} fit on a portrait sheet and ${f.p35on4x6.n} when the sheet is turned to landscape, with every face still upright.`],
     ['How many wallet photos fit on a page?', `Four 2 × 3 in wallets fit on a 4 × 6 print edge to edge; with a 3 mm gap only ${f.w23gap4x6.n} fit. A US Letter page with ¼ in margins holds ${f.w23Letter.n} with the page turned to landscape (${f.w23Letter.portrait} in portrait). The larger 2.5 × 3.5 in wallet fits ${f.w2535on4x6.n} on a 4 × 6 and ${f.w2535Letter.n} on Letter.`],
     ['How many 4 × 6 photos fit on a Letter or A4 page?', `Three on US Letter with no gap (two upright and one sideways below them), or two with gaps. A4 holds two. These counts use ¼ in margins.`],
-    ['Is the count the same in the Photo Print app?', 'Yes, with the same margin and space settings. The calculator uses the same layout rules as Photo Print, and its Automatic settings are the app’s defaults: no space between ID photos, 3 mm between everyday prints. For edge-to-edge wallets, set Space between photos to 0 in the app. The app makes up to 50 copies of one photo at a time; add the photo again to go beyond that.'],
+    ['Is the count the same in the Photo Print app?', 'Check the paper, margins and spacing in the app. If you see only two 4 × 6 prints on US Letter, open Page, select Portrait, keep the ¼ in margin, set Space between photos to 0 and enable Turn photos to fit. For edge-to-edge wallets, set Space between photos to 0 as well. You can make up to 50 copies of one photo at a time.'],
     ['Does this calculator need my photos?', 'No. It only needs the photo size and the paper, and it runs entirely in your browser.']
   ];
   const body = `<h1>Photos per page calculator</h1>
@@ -136,14 +136,14 @@ ${customFields('sheet')}
 <label>Paper<select id="sheet-paper"><option value="photo4x6">4 × 6 in (10 × 15 cm)</option><option value="photo5x7">5 × 7 in (13 × 18 cm)</option><option value="usLetter">US Letter (8.5 × 11 in)</option><option value="a4">A4 (210 × 297 mm)</option><option value="a5">A5 (148 × 210 mm)</option><option value="a6">A6 (105 × 148 mm)</option><option value="legal">US Legal (8.5 × 14 in)</option></select></label>
 <label>Paper direction<select id="sheet-orientation"><option value="best">Whichever fits more</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
 <label>Margin<select id="sheet-margin"><option value="auto">Automatic (Photo Print default)</option><option value="0mm">None (borderless)</option><option value="3mm">3 mm</option><option value="5mm">5 mm</option><option value="0.25in">¼ in (6.35 mm)</option><option value="10mm">10 mm</option></select></label>
-<label>Space between photos<select id="sheet-gap"><option value="auto">Automatic (Photo Print default)</option><option value="0mm">None: cut along shared lines</option><option value="1mm">1 mm</option><option value="2mm">2 mm</option><option value="3mm">3 mm</option><option value="5mm">5 mm</option></select></label>
+<label>Space between photos<select id="sheet-gap"><option value="auto">Automatic</option><option value="0mm">None: cut along shared lines</option><option value="1mm">1 mm</option><option value="2mm">2 mm</option><option value="3mm">3 mm</option><option value="5mm">5 mm</option></select></label>
 <label class="choice wide"><input id="sheet-turn" type="checkbox"> Allow photos to turn sideways</label>
 </div>
 <noscript><p>The calculator needs JavaScript. The tables below list the counts for common sizes.</p></noscript>
 </form>
 <div id="sheet-result" class="tool-result" aria-live="polite"><span class="result-count">6</span><p><strong>6 photos of 2 × 2 in</strong> fit on one 4 × 6 in sheet in portrait.</p><p class="muted">3 rows of 2 · no margin (borderless) · no gap between photos.</p></div>
 <figure id="sheet-preview" class="sheet-preview">${svg}<figcaption>Drawn to scale. <span class="legend-swatch up"></span>Upright.</figcaption></figure>
-<p class="fine">Automatic is what Photo Print starts with: no margin on 4 × 6 and 5 × 7 photo paper and ¼ in on other paper; no space between ID photos and 3 mm between everyday prints. Runs in your browser with the same layout rules as the Photo Print app. A photo that does not fit is never shrunk.</p>
+<p class="fine">Automatic uses ¼ in margins except on 4 × 6 and 5 × 7 photo paper, where it prints to the edge. ID photos and 4 × 6 prints on US Letter share cut lines. Other prints have a 3 mm gap. Photos keep their exact size.</p>
 </section>
 
 <h2 id="id-photos-per-sheet">Passport and ID photos per sheet</h2>
@@ -193,7 +193,7 @@ ${faqHtml(faqs)}
 </ul>
 ${ending}
 ${cta('Make the sheet on your iPhone.', `Photo Print lays out these sheets for you: choose a size, add a photo, fill the sheet and print with AirPrint, save a PDF or send a 4 × 6 JPEG to a photo lab. ${APP_PITCH.split('. ').slice(1).join('. ')}`, 'tool-per-page')}`;
-  return {file, html: shell({file, title, description, crumb: true, body, scripts: ['assets/print-math.js?v=20261115', 'assets/sheet-tool.js?v=20261115'],
+  return {file, html: shell({file, title, description, crumb: true, body, scripts: ['assets/print-math.js?v=20261213', 'assets/sheet-tool.js?v=20261213'],
     jsonld: [webApp('Photos per page calculator', file, description), faqLd(faqs)]})};
 }
 

@@ -51,6 +51,16 @@ async function open(file) {
   await page.select('#sheet-gap', '0mm'); t = await text(page, '#sheet-result'); expect(/^4 4 photos/.test(t), 'wallet 4x6 no gap = 4', t);
   await page.select('#sheet-gap', 'auto'); await page.select('#sheet-size', '35 × 45 mm');
   t = await text(page, '#sheet-result'); expect(/^8 8 photos/.test(t) && t.includes('no gap'), 'ID automatic = no gap, 8', t);
+  await page.select('#sheet-size', '4 × 6 in'); await page.select('#sheet-paper', 'usLetter');
+  for (const orientation of ['portrait', 'landscape']) {
+    await page.select('#sheet-orientation', orientation);
+    t = await text(page, '#sheet-result');
+    expect(/^3 3 photos/.test(t) && t.includes('no gap'), 'Letter automatic ' + orientation, t);
+    await page.select('#sheet-gap', '3mm');
+    t = await text(page, '#sheet-result');
+    expect(/^2 2 photos/.test(t), 'Letter explicit gap ' + orientation, t);
+    await page.select('#sheet-gap', 'auto');
+  }
   expect(errors.length === 0, 'no page errors', errors.join('; '));
   await page.close();
 }

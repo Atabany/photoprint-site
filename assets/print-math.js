@@ -23,6 +23,10 @@
   const DEFAULT_MARGIN = 0.25 * PT_PER_IN;
   const DEFAULT_SPACING = 3 * PT_PER_MM;
 
+  function isStandardPrint(w, h) {
+    return Math.min(w, h) === PAPERS.photo4x6.w && Math.max(w, h) === PAPERS.photo4x6.h;
+  }
+
   function candidates(w, h, rotates, preferWide) {
     const upright = {w, h, r: false};
     if (!rotates || Math.abs(w - h) <= TOL) return [upright];
@@ -85,6 +89,15 @@
       const turns = cells => cells.reduce((n, c) => n + (c.r ? 1 : 0), 0);
       if (attempt.length > best.length || (attempt.length === best.length && turns(attempt) < turns(best))) best = attempt;
     }
+    // Landscape Letter can stack two 6×4 prints beside a 4×6. Keep rows on ties.
+    if (rotates && page.w === PAPERS.usLetter.h && page.h === PAPERS.usLetter.w &&
+        isStandardPrint(w, h)) {
+      const across = {x: content.y, y: content.x, w: content.h, h: content.w};
+      const columns = packPage(bound, w, h, across, spacing, false, true);
+      if (columns.length > best.length) {
+        best = columns.map(c => ({x: c.y, y: c.x, w: c.h, h: c.w, r: !c.r}));
+      }
+    }
     let cells = best;
     if (centers && cells.length) {
       const minX = Math.min(...cells.map(c => c.x)), minY = Math.min(...cells.map(c => c.y));
@@ -142,7 +155,7 @@
     return {w: down(cellW * growth), h: down(cellH * growth)};
   }
 
-  const api = {PT_PER_IN, PT_PER_MM, TOL, UNITS, PAPERS, DEFAULT_MARGIN, DEFAULT_SPACING, THRESHOLDS, RATINGS,
+  const api = {isStandardPrint, PT_PER_IN, PT_PER_MM, TOL, UNITS, PAPERS, DEFAULT_MARGIN, DEFAULT_SPACING, THRESHOLDS, RATINGS,
     fillSheet, visibleSource, quality, rating, largestSize};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PrintMath = api;
