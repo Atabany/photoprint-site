@@ -104,3 +104,5 @@
 - [AirPrint photo printing troubleshooting](https://usephotoprint.com/airprint-photo-printing-troubleshooting.html): Missing printer, margins, paper size and PDF fallback.
 - [How to check a photo’s size on iPhone](https://usephotoprint.com/check-photo-size-iphone.html): Pixels ÷ 300 = largest sharp print size.
 - [Photo print resolution: pixels, PPI and cropping](https://usephotoprint.com/photo-print-resolution-ppi.html): Pixels, PPI vs DPI and cropping math.
+
+Support for a first output that did not arrive: https://usephotoprint.com/support.html#first-print-help — reopen the original photos and check Export’s free-until deadline. Within the 24-hour window, sizes/crops/paper/spacing may change; new photos are a new job and retries never restart the clock. The free printer test sheet does not consume a photo output. Support also links to Apple and Google Play purchase help.
