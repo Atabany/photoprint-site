@@ -109,3 +109,16 @@
 - **US Online Passport Renewal Photo Guide (1200 × 1200 JPEG):** https://usephotoprint.com/us-online-passport-renewal-photo-guide.html — Official MyTravelGov pixel/background requirements & on-device 1200 × 1200 JPEG export.
 - **Print UK Passport & Driving Licence Photos (35 × 45 mm):** https://usephotoprint.com/print-uk-passport-photo-35x45-mm.html — HM Passport Office rules, 6- or 8-up 6 × 4 sheets for home or UK photo kiosks.
 - **Print Polaroid, Instax Mini & Bullet-Journal Photos:** https://usephotoprint.com/print-polaroid-mini-journal-photos.html — Exact mm dimensions for Instax Mini (46×62 / 54×86 mm), Square, Polaroid and journal/scrapbook tiles.
+
+
+=== GUIDE: Print Australian passport photos (35 x 45 mm) ===
+https://usephotoprint.com/print-australia-passport-photo-35x45-mm.html
+Australian DFAT passport photos must measure 35-40 mm wide by 45-50 mm high (standard 35 x 45 mm, 414 x 532 px at 300 PPI) with crown-to-chin head height 32-36 mm on glossy photo paper, no glasses, no background removal. Put 8 upright copies (0 mm gap) or 6 copies (2 mm gap with cut guides) on one borderless 4 x 6 in (6 x 4) sheet for Officeworks, Kmart, Big W or home printing.
+
+=== GUIDE: Print Schengen visa photos (35 x 45 mm) ===
+https://usephotoprint.com/print-schengen-visa-photo-35x45-mm.html
+All Schengen Area states require ICAO 35 x 45 mm biometric photos with face height 70-80% (32-36 mm chin to crown) on a plain light background (US 2 x 2 in squares are rejected). Place 8 copies (0 mm gap) or 6 copies (2 mm gap) on borderless 4 x 6 in, or 24-25 copies on A4/US Letter. Measure with a ruler after printing.
+
+=== GUIDE: Print photo strips & bookmarks at exact size (2 x 6 in) ===
+https://usephotoprint.com/print-photo-strip-bookmark-iphone.html
+Standard photo booth strips and bookmarks measure 2 x 6 in (50.8 x 152.4 mm; metric bookmarks 50 x 150 mm). Fit two exact 2 x 6 strips side by side on one borderless 4 x 6 print (slice down the middle) or four strips on US Letter/A4 with cut guides and optional rounded corners.

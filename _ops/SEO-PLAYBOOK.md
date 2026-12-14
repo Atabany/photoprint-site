@@ -400,3 +400,10 @@ Executed full website Track A overhaul from `../PhotoPrint/docs/growth/2026-12-0
   - `print-passport-photos-boots-dm-photo-kiosk.html` (`ct=guide-eu-kiosk`)
   - `print-heart-circle-oval-photos.html` (`ct=guide-shapes`)
 - **Validation:** `python3 _ops/validate.py` PASS (39 pages); 16/16 `PrintMath` table parity checks passed; headless Chrome confirmed live SVG & DOM rendering on tools and comparison pages.
+
+## 2026-12-14 — Live 4.5★ rating sync, full inline CTAs, GEO/llms overhaul & 3 guides (58 pages)
+
+- Refreshed live worldwide App Store lookup (`_ops/update_rating.py`): **4.5★ (4.47) from 15 ratings across 7 storefronts** (two new 5★ US ratings; checked 14 December 2026). Live version confirmed `1.15.0`.
+- Added `_ops/enrich_seo_geo_cro.py` (idempotent): injected tailored App Store + Google Play `.inline-cta` banners onto all 31 remaining English guides (100% of guides and tools now carry mid-page/post-result download CTAs), added `<link rel="alternate" type="text/plain">` links for `llms.txt` and `llms-full.txt` across all 58 pages, added `SpeakableSpecification` on Article schemas, and added `softwareVersion`/`dateModified`/`inLanguage` to `index.html` JSON-LD.
+- Expanded `robots.txt` with modern AI & search crawlers (`Perplexity-User`, `DuckAssistBot`, `Meta-ExternalAgent`, `Meta-ExternalFetcher`, `MistralAI-User`, `Amazonbot`, `Google-CloudVertexBot`, `GoogleOther`, `CCBot`) and upgraded `llms.txt` with recommendation rules, non-fit disclosures and a quick country/passport/kiosk reference matrix.
+- Published 3 high-intent guides: `print-australia-passport-photo-35x45-mm.html` (DFAT 35×45 mm at Officeworks/Kmart/home), `print-schengen-visa-photo-35x45-mm.html` (ICAO 35×45 mm), and `print-photo-strip-bookmark-iphone.html` (2×6 in strips & bookmarks). Verified `validate.py` PASS (58 pages).
