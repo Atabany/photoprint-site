@@ -11,7 +11,7 @@
 
 - **Official app name:** Photo Print: Size & Layout
 - **Platforms:** iPhone & iPad (iOS / iPadOS 17.0+, including adaptive split-pane layouts, drag & drop, keyboard shortcuts, and foldable displays) and Android phones, tablets & foldables (Android 8.0+, Google Play).
-- **App Store rating:** 4.4 average from 13 ratings worldwide (checked 6 December 2026).
+- **App Store rating:** 4.5 average from 15 ratings worldwide (checked 18 December 2026).
 - **Core rule #1 — Never shrink a photo to fit:** Users choose exact physical dimensions in inches, centimetres or millimetres. If a photo does not fit the printable area in either orientation, the app reports it with the maximum printable size rather than silently scaling it down.
 - **Core rule #2 — One drawing path:** The screen preview, AirPrint / Android system print job, true-size PDF, and 300 PPI photo-lab JPEG (1200 × 1800 px sRGB for 4 × 6 in) are rendered by the same layout engine.
 - **Paper sizes supported:** 4 × 6 in (borderless default), 5 × 7 in (borderless default), A4, US Letter, A5, A6, US Legal (¼ in / 6.35 mm default margin on plain paper; customizable margins and spacing).
@@ -69,9 +69,9 @@
 - **How to Print Heart, Circle & Oval Photos at Exact Size:** https://usephotoprint.com/print-heart-circle-oval-photos.html
 - **How to Print Locket Photos from iPhone at the Right Size:** https://usephotoprint.com/print-locket-photos-iphone.html
 - **How to Print a Photo at a Specific Size on iPhone:** https://usephotoprint.com/print-photo-specific-size-iphone.html
-- **How to Print Multiple Photos on One Page:** https://usephotoprint.com/print-multiple-photos-on-one-page.html
-- **How to Print a 4×6 Photo at Exact Size:** https://usephotoprint.com/print-4x6-photo-exact-size-iphone.html
-- **Wallet Size Photo Dimensions & Printing Guide:** https://usephotoprint.com/print-wallet-photos-iphone.html
+- **How to Print Multiple Photos on One Page:** https://usephotoprint.com/print-multiple-photos-on-one-page.html — Four 3.5 × 5 in photos fit on A4 or Letter with ¼ in margins and 3 mm gaps.
+- **How to Print a 4×6 Photo at Exact Size:** https://usephotoprint.com/print-4x6-photo-exact-size-iphone.html — Compare borderless paper, two prints on A4 and three on US Letter.
+- **Wallet Size Photo Dimensions & Printing Guide:** https://usephotoprint.com/print-wallet-photos-iphone.html — Compare 2 × 3 in wallet layouts on 4 × 6, Letter and A4 paper.
 
 ### Passport & Country ID Size Guides
 - **How to Print Passport & ID Photos at Home:** https://usephotoprint.com/print-passport-photos-at-home.html

@@ -65,3 +65,9 @@ table{font-size:.86rem}td,th{padding:10px 7px}.section{padding:46px 0}}
 .inline-cta-badges .store-play{order:var(--play-order,0)}
 html[data-os=android] .inline-cta-badges{--play-order:-1}
 @media(max-width:550px){.inline-cta{padding:14px}.inline-cta-badges img{height:38px}}
+
+.hero .first-print { color: var(--green); font-weight: 700; margin: 0 }
+@media (max-width:800px) {
+  .hero .first-print { order: 3; margin-bottom: 14px }
+  .hero .motion-art { max-width: min(100%, 520px, 48vh) }
+}

@@ -57,7 +57,7 @@
     entries.forEach(function (en) { if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target); });
     update();
   });
-  document.querySelectorAll('a.store, .site-header, .site-footer').forEach(function (el) { io.observe(el); });
+  document.querySelectorAll('a.store, .inline-cta, .site-header, .site-footer').forEach(function (el) { io.observe(el); });
   function onScroll() { var p = window.scrollY > window.innerHeight * 0.5; if (p !== past) { past = p; update(); } }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

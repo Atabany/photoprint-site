@@ -125,6 +125,10 @@ def apply(data):
     if fact:
         text = text.replace('## Product facts\n', f'## Product facts\n- App Store rating: {fact}.\n', 1)
     llms.write_text(text)
+    full = ROOT / 'llms-full.txt'
+    if full.exists():
+        line = f'- **App Store rating:** {fact}.\n' if fact else ''
+        full.write_text(re.sub(r'^- \*\*App Store rating:\*\* .*\n', line, full.read_text(), flags=re.M))
 
 
 if __name__ == '__main__':

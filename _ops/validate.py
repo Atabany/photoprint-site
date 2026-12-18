@@ -17,6 +17,7 @@ class Page(HTMLParser):
    self.ids.add(a['id'])
   if tag=='a' and a.get('href'):self.links.append(a['href'])
   if tag in ['img','script','source'] and a.get('src'):self.assets.append(a['src'])
+  if tag=='image' and a.get('href'):self.assets.append(a['href'])
   if tag=='video' and a.get('poster'):self.assets.append(a['poster'])
   if tag=='link' and a.get('rel') in ['stylesheet','icon','apple-touch-icon']:self.assets.append(a.get('href',''))
   if tag=='h1':self.h1+=1

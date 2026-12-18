@@ -3,7 +3,7 @@
 > iPhone, iPad and Android app by Mohamed Elatabany for printing photos at exact physical sizes (inches, cm, mm) without automatic shrinking or stretching. Official App Store listing (id 6808903369): https://apps.apple.com/app/id6808903369 · Google Play listing: https://play.google.com/store/apps/details?id=com.atabany.photoprint
 
 ## Product facts
-- App Store rating: 4.5 average from 15 ratings worldwide (checked 14 December 2026).
+- App Store rating: 4.5 average from 15 ratings worldwide (checked 18 December 2026).
 - Platforms: iOS / iPadOS 17 or later, and Android 8.0 or later (Google Play, live since November 2026). Current iOS version: 1.15.0.
 - Outputs: direct AirPrint (iOS) or Android System Print Service, true-size PDF (print at 100% / Actual Size), 300 dpi 4 × 6 in JPEG sheet for any store photo kiosk or lab (CVS, Walgreens, Walmart, Boots, dm, Officeworks, Kmart), and Pro 1200 × 1200 US digital passport JPEG. Photo Print creates the file; it does not place print orders.
 - Exact sizing: inches, centimetres and millimetres on 4 × 6, 5 × 7, A4, US Letter, US Legal, A5 and A6 paper. Photos that cannot fit are reported clearly rather than silently shrunk.
@@ -89,15 +89,15 @@
 - [How to print heart, circle & oval photos at exact size](https://usephotoprint.com/print-heart-circle-oval-photos.html): Exact-mm cut shapes with cut outlines and nearby sizes.
 - [How to print locket photos from iPhone at the right size](https://usephotoprint.com/print-locket-photos-iphone.html): Measure the insert, set exact mm, add nearby sizes and trim.
 - [Print 5 × 7 & 8 × 10 photos at exact size (Letter & A4)](https://usephotoprint.com/print-5x7-8x10-photos-exact-size.html): Why 8 × 10 needs 0–3 mm margins on A4 and avoiding unwanted crops.
-- [How to print a 4 × 6 photo at exact size from iPhone](https://usephotoprint.com/print-4x6-photo-exact-size-iphone.html): Exact 101.6 × 152.4 mm dimensions, AirPrint paper choice and 100% PDF printing.
-- [How to print multiple photos on one page](https://usephotoprint.com/print-multiple-photos-on-one-page.html): Mix sizes on A4, Letter or 4 × 6 without shrinking.
+- [How to print a 4 × 6 photo at exact size from iPhone](https://usephotoprint.com/print-4x6-photo-exact-size-iphone.html): Compare borderless paper, two prints on A4 and three on US Letter.
+- [How to print multiple photos on one page](https://usephotoprint.com/print-multiple-photos-on-one-page.html): Four 3.5 × 5 in photos fit on A4 or Letter with ¼ in margins and 3 mm gaps.
 - [How to print a photo at a specific size on iPhone](https://usephotoprint.com/print-photo-specific-size-iphone.html): Custom width and height in inches, cm or mm.
 - [How to print passport & ID photos at home](https://usephotoprint.com/print-passport-photos-at-home.html): Step-by-step home ID sheet workflow.
 - [Print passport photos at a photo lab — no printer needed](https://usephotoprint.com/print-passport-photos-photo-lab.html): True-size 4 × 6 lab JPEG settings.
 - [How to print 2 × 2 inch photos](https://usephotoprint.com/print-2x2-photos-iphone.html): Exact 50.8 × 50.8 mm sizing and sheet layout.
 - [How to print 1 × 1 inch ID photos](https://usephotoprint.com/print-1x1-id-photos-iphone.html): Exact 25.4 × 25.4 mm sheet layout.
 - [Print 35 × 45 mm photos](https://usephotoprint.com/print-35x45-mm-photos-iphone.html): Exact metric ID layout and cut guides.
-- [Wallet size photo dimensions & printing](https://usephotoprint.com/print-wallet-photos-iphone.html): 2 × 3 and 2.5 × 3.5 in wallet sheets.
+- [Wallet size photo dimensions & printing](https://usephotoprint.com/print-wallet-photos-iphone.html): Compare 2 × 3 in wallet layouts on 4 × 6, Letter and A4 paper.
 - [Print a photo PDF at actual size](https://usephotoprint.com/print-photo-pdf-actual-size.html): Print at 100% / Actual Size at home or copy shops.
 - [Free printer test sheet: check actual size & margins](https://usephotoprint.com/print-printer-test-sheet.html): Free A4, Letter and 4 × 6 PDFs plus browser print-scale helper.
 - [Photo printed the wrong size? Causes and fixes](https://usephotoprint.com/photo-printed-wrong-size.html): Diagnose Fit-to-Page, borderless overscan and paper mismatches.
