@@ -88,16 +88,22 @@ for name,q in pages.items():
    params=parse_qs(u.query)
    if params.get('pt')!=['127826363'] or not 0<len(params.get('ct',[''])[0])<=30:
     errors.append(f'{name}: invalid App Store campaign link')
-# The App Store rating is written by _ops/update_rating.py and must be the same everywhere.
-rating_file=ROOT/'_ops/rating.json'
-if rating_file.exists():
- rating=json.loads(rating_file.read_text())
- blocks={b for f in all_html for b in re.findall(r'<!--app-rating-->(.*?)<!--/app-rating-->',f.read_text(),re.S)}
- if len(blocks)>1:errors.append('App Store rating differs between pages; run python3 _ops/update_rating.py --apply')
- if rating['count']>=5 and f"rated by {rating['count']} users" not in ''.join(blocks):errors.append('App Store rating does not match _ops/rating.json')
- for f in all_html:
+# Check the weighted snapshot, each localized line and the published breakdown.
+from update_rating import DATA, combine, render
+rating=json.loads(DATA.read_text())
+if combine(rating['storefronts'],rating['play'],rating['checked'])!=rating:
+ errors.append('Rating totals disagree with the store breakdown')
+_,fact=render(rating)
+for name in ('about.html','llms.txt','llms-full.txt'):
+ if fact not in (ROOT/name).read_text():errors.append(f'{name}: stale rating breakdown')
+if '"aggregateRating"' in (ROOT/'index.html').read_text():
+ errors.append('Do not mark up external store ratings as first-party reviews')
+for f in all_html:
   rel = f.relative_to(ROOT).as_posix()
   t=f.read_text()
+  expected,_=render(rating,f.parent.name if f.parent!=ROOT else 'en')
+  blocks=re.findall(r'<!--app-rating-->(.*?)<!--/app-rating-->',t,re.S)
+  if any(block!=expected for block in blocks):errors.append(f'{rel}: stale rating line. Run python3 _ops/update_rating.py --apply')
   if 'class="store"' in t and '<!--app-rating-->' not in t:errors.append(f'{rel}: App Store badge without the rating line; run python3 _ops/update_rating.py --apply')
   if t.count('<!--app-rating-->')!=len(re.findall(r'<a class="store" href="https://apps',t)) and rel!='index.html':errors.append(f'{rel}: one rating line per App Store badge expected')
 # Owner rule (2026-11-26): every visitor sees both store badges; data-os may order them, never hide one.

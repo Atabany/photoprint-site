@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
-"""Keep the App Store rating on the site current and identical everywhere.
+"""Refresh the website's count-weighted App Store and Google Play rating.
 
-  python3 _ops/update_rating.py           # read every storefront from Apple, save _ops/rating.json, apply
-  python3 _ops/update_rating.py --apply   # apply the saved _ops/rating.json only (after a page rebuild)
-
-Apple keeps ratings per storefront, so the count is the sum over all storefronts and the average is
-weighted by count. Below MIN_COUNT ratings nothing is shown. Places it fills:
-  - <!--app-rating-->…<!--/app-rating--> after every App Store CTA row (inserted on first run),
-  - the About page facts row, the home page MobileApplication aggregateRating, the llms.txt fact line.
+Run without flags for a full refresh or --apply to reuse the last complete snapshot.
+Apple counts are per storefront. Use one explicit Play listing, never sum regional
+listings or mistake a missing score for zero. Leave the site alone on a failed read.
 """
+from decimal import Decimal, ROUND_HALF_UP
+from html.parser import HTMLParser
+from urllib.parse import parse_qs, urlsplit
 from pathlib import Path
 from datetime import date
 import json, re, sys, time, urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_ID = '6808903369'
-MIN_COUNT = 5
+PLAY_ID = 'com.atabany.photoprint'
+PLAY_URL = f'https://play.google.com/store/apps/details?id={PLAY_ID}&hl=en&gl=IN'
 DATA = ROOT / '_ops/rating.json'
-STOREFRONTS = ('ae ag ai al am ao ar at au az ba bb be bf bg bh bj bm bn bo br bs bt bw by bz ca cg ch ci cl cm cn co cr '
-               'cv cy cz de dk dm do dz ec ee eg es fi fj fm fr ga gb gd gh gm gr gt gw gy hk hn hr hu id ie il in iq is '
-               'it jm jo jp ke kg kh kn kr kw ky kz la lb lc lk lr lt lu lv ly ma md me mg mk ml mn mo mr ms mt mu mv mw '
-               'mx my mz na ne ng ni nl no np nz om pa pe pg ph pk pl pt pw py qa ro rs ru rw sa sb sc se sg si sk sl sn '
-               'sr st sv sz tc td th tj tm tn tr tt tw tz ua ug us uy uz vc ve vg vn xk ye za zm zw').split()
+STOREFRONTS = ('ae af ag ai al am ao ar at au az ba bb be bf bg bh bj bm bn bo br bs bt bw by bz ca cd cg ch ci cl cm cn co cr '
+               'cv cy cz de dk dm do dz ec ee eg es fi fj fm fr ga gb gd ge gh gm gr gt gw gy hk hn hr hu id ie il in iq is '
+               'it jm jo jp ke kg kh kn kr kw ky kz la lb lc lk lr lt lu lv ly ma md me mg mk ml mm mn mo mr ms mt mu mv mw '
+               'mx my mz na ne ng ni nl no np nr nz om pa pe pg ph pk pl pt pw py qa ro rs ru rw sa sb sc se sg si sk sl sn '
+               'sr st sv sz tc td th tj tm tn to tr tt tw tz ua ug us uy uz vc ve vg vn vu xk ye za zm zw').split()
 MONTHS = 'January February March April May June July August September October November December'.split()
 
 
@@ -32,6 +32,8 @@ def fetch():
             try:
                 with urllib.request.urlopen(f'https://itunes.apple.com/lookup?id={APP_ID}&country={code}', timeout=10) as r:
                     result = (json.load(r).get('results') or [{}])[0]
+                if result.get('trackId') != int(APP_ID):
+                    raise ValueError('Unexpected App Store listing')
                 if result.get('userRatingCount'):
                     found[code] = {'count': result['userRatingCount'], 'average': result['averageUserRating']}
                 break
@@ -42,23 +44,84 @@ def fetch():
         time.sleep(0.4)
     if failed:
         raise SystemExit(f'lookup failed for {failed}; nothing changed (a partial count would understate the rating)')
-    count = sum(v['count'] for v in found.values())
-    average = sum(v['count'] * v['average'] for v in found.values()) / count if count else 0
-    return {'count': count, 'average': round(average, 2), 'checked': date.today().isoformat(), 'storefronts': found}
+    return combine(found, fetch_play(), date.today().isoformat())
 
 
-def render(data):
-    if data['count'] < MIN_COUNT:
-        return '', '', None
+class Listing(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_json = False
+        self.ratings = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'script':
+            self.in_json = dict(attrs).get('type') == 'application/ld+json'
+
+    def handle_endtag(self, tag):
+        if tag == 'script':
+            self.in_json = False
+
+    def handle_data(self, text):
+        if self.in_json:
+            app = json.loads(text)
+            if not isinstance(app, dict):
+                return
+            url = urlsplit(app.get('url', ''))
+            if url.hostname == 'play.google.com' and parse_qs(url.query).get('id') == [PLAY_ID]:
+                self.ratings.append(app.get('aggregateRating'))
+
+
+def fetch_play():
+    with urllib.request.urlopen(PLAY_URL, timeout=25) as response:
+        listing = Listing()
+        listing.feed(response.read().decode())
+    if len(listing.ratings) != 1 or not listing.ratings[0]:
+        raise SystemExit('Google Play India rating unavailable. Keeping the previous snapshot.')
+    rating = listing.ratings[0]
+    return {'url': PLAY_URL, 'count': int(rating['ratingCount']), 'average': float(rating['ratingValue'])}
+
+
+def combine(storefronts, play, checked):
+    if not storefronts or play['url'] != PLAY_URL:
+        raise ValueError('Missing App Store ratings or unexpected Play listing')
+    for item in [*storefronts.values(), play]:
+        if not (isinstance(item['count'], int) and item['count'] > 0 and 1 <= item['average'] <= 5):
+            raise ValueError('Invalid rating snapshot')
+    apple_count = sum(v['count'] for v in storefronts.values())
+    # Apple reports rounded means. Recover integer star totals before rounding the final score.
+    apple_stars = sum(round(v['count'] * v['average']) for v in storefronts.values())
+    total = apple_count + play['count']
+    score = (apple_stars + Decimal(str(play['average'])) * play['count']) / total
+    return {'count': total, 'average': float(score.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)),
+            'checked': checked, 'apple': {'count': apple_count, 'average': round(apple_stars/apple_count, 2)},
+            'storefronts': storefronts, 'play': play}
+
+
+def render(data, locale='en'):
+    n = data['count']
     avg = f"{data['average']:.1f}"
-    stars = '★' * round(data['average']) + '☆' * (5 - round(data['average']))
+    apple, play = data['apple'], data['play']
+    labels = {
+        'en': f'{n} ratings · App Store + Google Play (India)',
+        'de': f'{n} Bewertungen · App Store + Google Play (Indien)',
+        'fr': f'{n} notes · App Store + Google Play (Inde)',
+        'es': f'{n} valoraciones · App Store + Google Play (India)',
+        'pt-br': f'{n} avaliações · App Store + Google Play (Índia)',
+        'ja': f'評価{n}件 · App Store と Google Play（インド）',
+        'ar': f'{n} تقييمًا · <bdi>App Store</bdi> و<bdi>Google Play</bdi> (الهند)',
+    }
+    number = avg.replace('.', ',') if locale in ('de', 'fr', 'es', 'pt-br') else avg
+    votes, stores = labels[locale].split(' · ')
+    stores = stores.replace('App Store', 'App Store').replace('Google Play ', 'Google Play ').replace('Google Play', 'Google Play')
+    direction = ' style="direction:rtl"' if locale == 'ar' else ''
+    line = (f'<p class="app-rating"{direction}><span class="stars" aria-hidden="true">★</span> '
+            f'<strong dir="ltr">{number}/5</strong> · {votes} <span style="display:inline-block;font-size:.94em">{stores}</span></p>')
     y, m, d = data['checked'].split('-')
     checked = f'{int(d)} {MONTHS[int(m) - 1]} {y}'
-    line = (f'<p class="app-rating"><span class="stars" aria-hidden="true">{stars}</span> <strong>{avg}</strong> '
-            f"on the App Store · rated by {data['count']} users worldwide</p>")
-    fact = f"{avg} average from {data['count']} ratings worldwide (checked {checked})"
-    schema = {'@type': 'AggregateRating', 'ratingValue': avg, 'ratingCount': data['count'], 'bestRating': '5', 'worstRating': '1'}
-    return line, fact, schema
+    fact = (f"{avg}/5 from {n} ratings, weighted by count. "
+            f"App Store worldwide ({apple['count']} ratings, {apple['average']:.1f}/5) and "
+            f"Google Play India ({play['count']} ratings, {play['average']:.1f}/5). Checked {checked}.")
+    return line, fact
 
 
 PLAY_BADGE = re.compile(r'\s*<a class="store store-play" [^>]*>.*?</a>', re.S)
@@ -71,10 +134,11 @@ def after_badges(s, pos):
 
 
 def apply(data):
-    line, fact, schema = render(data)
-    block = f'<!--app-rating-->{line}<!--/app-rating-->'
+    _, fact = render(data)
     locale_pages = [ROOT / d / 'index.html' for d in ('de', 'es', 'pt-br', 'fr', 'ja', 'ar') if (ROOT / d / 'index.html').exists()]
     for page in sorted(ROOT.glob('*.html')) + locale_pages:
+        line, _ = render(data, page.parent.name if page.parent != ROOT else 'en')
+        block = f'<!--app-rating-->{line}<!--/app-rating-->'
         s = original = page.read_text()
         # First run: a marker after every CTA row that holds an App Store badge.
         def mark(m):
@@ -100,42 +164,38 @@ def apply(data):
                 s = s[:end] + block + s[end:]
         s = re.sub(r'<!--app-rating-->.*?<!--/app-rating-->', lambda m: block, s, flags=re.S)
         if page.name == 'about.html':
-            row = f'<tr><th scope="row">App Store rating</th><td><!--app-rating-fact-->{fact}<!--/app-rating-fact--></td></tr>'
-            if '<!--app-rating-fact-->' in s:
-                s = re.sub(r'<!--app-rating-fact-->.*?<!--/app-rating-fact-->', f'<!--app-rating-fact-->{fact}<!--/app-rating-fact-->', s)
-            elif fact:
-                s = s.replace('<tr><th scope="row">Photo processing</th>', row + '<tr><th scope="row">Photo processing</th>', 1)
-            if not fact:
-                s = re.sub(r'<tr><th scope="row">App Store rating</th>.*?</tr>', '', s)
+            row = f'<tr><th scope="row">Combined rating</th><td><!--app-rating-fact-->{fact}<!--/app-rating-fact--></td></tr>'
+            s, count = re.subn(r'<tr><th scope="row">[^<]+</th><td><!--app-rating-fact-->.*?<!--/app-rating-fact--></td></tr>', row, s)
+            if count != 1:
+                raise ValueError('Expected one rating row on About')
         if is_root_index:
             def patch(m):
                 graph = json.loads(m.group(1))
                 for node in graph.get('@graph', [graph]):
                     if node.get('@type') == 'MobileApplication':
-                        if schema: node['aggregateRating'] = schema
-                        else: node.pop('aggregateRating', None)
+                        # Store ratings come from other sites, not reviews collected here.
+                        node.pop('aggregateRating', None)
                 return '<script type="application/ld+json">' + json.dumps(graph, ensure_ascii=False) + '</script>'
             s = re.sub(r'<script type="application/ld\+json">(\{"@context": "https://schema.org", "@graph".*?)</script>', patch, s, count=1, flags=re.S)
         if s != original:
             page.write_text(s)
             print('updated', page.name)
-    llms = ROOT / 'llms.txt'
-    text = llms.read_text()
-    text = re.sub(r'^- App Store rating: .*\n', '', text, flags=re.M)
-    if fact:
-        text = text.replace('## Product facts\n', f'## Product facts\n- App Store rating: {fact}.\n', 1)
-    llms.write_text(text)
-    full = ROOT / 'llms-full.txt'
-    if full.exists():
-        line = f'- **App Store rating:** {fact}.\n' if fact else ''
-        full.write_text(re.sub(r'^- \*\*App Store rating:\*\* .*\n', line, full.read_text(), flags=re.M))
+    for name, label in [('llms.txt', 'Combined rating:'), ('llms-full.txt', '**Combined rating:**')]:
+        page = ROOT / name
+        text, count = re.subn(r'^- (?:\*\*)?(?:App Store|Combined) rating:.*$', f'- {label} {fact}', page.read_text(), flags=re.M)
+        if count != 1:
+            raise ValueError(f'Expected one rating line in {name}')
+        page.write_text(text)
 
 
 if __name__ == '__main__':
     if '--apply' in sys.argv:
-        data = json.loads(DATA.read_text())
+        saved = json.loads(DATA.read_text())
+        data = combine(saved['storefronts'], saved['play'], saved['checked'])
+        if data != saved:
+            raise ValueError('Saved totals disagree with store breakdown')
     else:
         data = fetch()
         DATA.write_text(json.dumps(data, indent=1) + '\n')
-        print(f"{data['count']} ratings, average {data['average']}, from {sorted(data['storefronts'])}")
+        print(f"{data['count']} ratings, average {data['average']}, across Apple and Google Play India")
     apply(data)

@@ -92,7 +92,7 @@ def cta_block(ct, heading, copy):
         f'<a class="store" href="https://apps.apple.com/app/apple-store/id6808903369?pt=127826363&amp;ct={ct}&amp;mt=8" aria-label="Download Photo Print on the App Store"><img src="assets/app-store-badge.svg" width="168" height="56" alt="Download on the App Store"></a> '
         f'<a class="store store-play" href="https://play.google.com/store/apps/details?id=com.atabany.photoprint&amp;utm_source=usephotoprint&amp;utm_campaign={ct}" aria-label="Get Photo Print on Google Play"><img src="assets/google-play-badge.svg" width="189" height="56" alt="Get it on Google Play"></a>'
         f'</div>'
-        f'<!--app-rating--><p class="app-rating"><span class="stars" aria-hidden="true">★★★★☆</span> <strong>4.4</strong> on the App Store · rated by 13 users worldwide</p><!--/app-rating-->'
+        f'<!--app-rating--><!--/app-rating-->'
         f'<div class="qr-card"><img src="assets/qr-page.svg" width="112" height="112" alt="QR code that opens Photo Print in your phone’s app store">'
         f'<p><strong>Scan to download</strong>Point your phone’s camera here. It opens the App Store on iPhone or Google Play on Android.</p></div>'
         f'</aside>'

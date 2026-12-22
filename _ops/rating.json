@@ -1,7 +1,11 @@
 {
- "count": 15,
- "average": 4.47,
- "checked": "2026-12-18",
+ "count": 32,
+ "average": 4.8,
+ "checked": "2026-12-23",
+ "apple": {
+  "count": 16,
+  "average": 4.5
+ },
  "storefronts": {
   "in": {
    "count": 1,
@@ -20,7 +24,7 @@
    "average": 1
   },
   "th": {
-   "count": 2,
+   "count": 3,
    "average": 5
   },
   "tr": {
@@ -31,5 +35,10 @@
    "count": 6,
    "average": 4.33333
   }
+ },
+ "play": {
+  "url": "https://play.google.com/store/apps/details?id=com.atabany.photoprint&hl=en&gl=IN",
+  "count": 16,
+  "average": 5.0
  }
 }

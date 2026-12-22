@@ -11,7 +11,7 @@
 
 - **Official app name:** Photo Print: Size & Layout
 - **Platforms:** iPhone & iPad (iOS / iPadOS 17.0+, including adaptive split-pane layouts, drag & drop, keyboard shortcuts, and foldable displays) and Android phones, tablets & foldables (Android 8.0+, Google Play).
-- **App Store rating:** 4.5 average from 15 ratings worldwide (checked 18 December 2026).
+- **Combined rating:** 4.8/5 from 32 ratings, weighted by count. App Store worldwide (16 ratings, 4.5/5) and Google Play India (16 ratings, 5.0/5). Checked 23 December 2026.
 - **Core rule #1 — Never shrink a photo to fit:** Users choose exact physical dimensions in inches, centimetres or millimetres. If a photo does not fit the printable area in either orientation, the app reports it with the maximum printable size rather than silently scaling it down.
 - **Core rule #2 — One drawing path:** The screen preview, AirPrint / Android system print job, true-size PDF, and 300 PPI photo-lab JPEG (1200 × 1800 px sRGB for 4 × 6 in) are rendered by the same layout engine.
 - **Paper sizes supported:** 4 × 6 in (borderless default), 5 × 7 in (borderless default), A4, US Letter, A5, A6, US Legal (¼ in / 6.35 mm default margin on plain paper; customizable margins and spacing).

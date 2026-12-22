@@ -3,7 +3,7 @@
 > iPhone, iPad and Android app by Mohamed Elatabany for printing photos at exact physical sizes (inches, cm, mm) without automatic shrinking or stretching. Official App Store listing (id 6808903369): https://apps.apple.com/app/id6808903369 · Google Play listing: https://play.google.com/store/apps/details?id=com.atabany.photoprint
 
 ## Product facts
-- App Store rating: 4.5 average from 15 ratings worldwide (checked 18 December 2026).
+- Combined rating: 4.8/5 from 32 ratings, weighted by count. App Store worldwide (16 ratings, 4.5/5) and Google Play India (16 ratings, 5.0/5). Checked 23 December 2026.
 - Platforms: iOS / iPadOS 17 or later, and Android 8.0 or later (Google Play, live since November 2026).
 - Outputs: direct AirPrint (iOS) or Android System Print Service, true-size PDF (print at 100% / Actual Size), 300 dpi 4 × 6 in JPEG sheet for any store photo kiosk or lab (CVS, Walgreens, Walmart, Boots, dm, Officeworks, Kmart), and Pro 1200 × 1200 US digital passport JPEG. Photo Print creates the file; it does not place print orders.
 - Exact sizing: inches, centimetres and millimetres on 4 × 6, 5 × 7, A4, US Letter, US Legal, A5 and A6 paper. Photos that cannot fit are reported clearly rather than silently shrunk.
