@@ -3,7 +3,7 @@
 1. Add <link rel="alternate" type="text/plain"> for llms.txt & llms-full.txt on every page.
 2. Add tailored .inline-cta (App Store + Google Play badges) to all English guides missing one.
 3. Add SpeakableSpecification to English Article JSON-LD blocks.
-4. Enrich index.html MobileApplication/WebSite JSON-LD with softwareVersion, dateModified and inLanguage.
+4. Enrich index.html MobileApplication/WebSite JSON-LD with language metadata.
 """
 import json
 import pathlib
@@ -129,9 +129,8 @@ def main():
                         item["inLanguage"] = ["en", "de", "es", "pt-BR", "fr", "ja", "ar"]
                         changed = True
                 if rel == "index.html" and item.get("@type") == "MobileApplication":
-                    if item.get("softwareVersion") != "1.15.0" or item.get("dateModified") != "2026-12-14":
-                        item["softwareVersion"] = "1.15.0"
-                        item["dateModified"] = "2026-12-14"
+                    # Store versions and release dates change independently of this site.
+                    if "inLanguage" not in item:
                         item["inLanguage"] = ["en"]
                         changed = True
             if not changed:

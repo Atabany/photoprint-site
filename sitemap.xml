@@ -10,11 +10,11 @@
   </url>
   <url>
     <loc>https://usephotoprint.com/guides.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usephotoprint.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://usephotoprint.com/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://usephotoprint.com/de/" />
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://usephotoprint.com/photo-printed-wrong-size.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/photo-printing-apps-iphone.html</loc>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://usephotoprint.com/photo-crop-calculator.html</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://usephotoprint.com/check-photo-size-iphone.html</loc>
@@ -283,5 +283,9 @@
   <url>
     <loc>https://usephotoprint.com/print-photo-strip-bookmark-iphone.html</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://usephotoprint.com/print-photos-without-cropping.html</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>
