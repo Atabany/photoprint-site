@@ -2,6 +2,7 @@
 """Check discoverability, internal links, assets and structured data before publishing."""
 from pathlib import Path
 from html.parser import HTMLParser
+from html import unescape
 from urllib.parse import urlsplit,unquote
 import json,re,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
@@ -135,6 +136,20 @@ else:
   if not (ROOT/a.lstrip('/')).exists():errors.append(f'get/index.html: missing {a}')
 for spot in ['nav','home','page']:
  if not (ROOT/f'assets/qr-{spot}.svg').exists():errors.append(f'assets/qr-{spot}.svg missing')
+# The maker has a static answer section even when the interactive editor is off.
+maker='cards-and-gifts.html'
+if maker in pages:
+ page=pages[maker]
+ faq=next((block.get('mainEntity',[]) for block in page.data if block.get('@type')=='FAQPage'),[])
+ answers=[(q.get('name'),q.get('acceptedAnswer',{}).get('text')) for q in faq]
+ visible=[(unescape(q),unescape(a)) for q,a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',(ROOT/maker).read_text(),re.S)]
+ if not answers or answers!=visible:errors.append(f'{maker}: FAQ schema must match visible questions and answers')
+ for name in ('llms.txt','llms-full.txt'):
+  if BASE+maker not in (ROOT/name).read_text():errors.append(f'{name}: missing maker link')
+ if maker not in pages['tools.html'].links:errors.append('tools.html: missing Cards & Gifts maker')
+ if any('aggregateRating' in block for block in page.data):errors.append('Keep store ratings separate from the web maker')
+ for art in ('bear','poppies','friends','pasta','coast'):
+  if not (ROOT/'assets/cards'/f'{art}.webp').is_file():errors.append(f'{maker}: missing {art} artwork')
 if errors:
  print('\n'.join(errors));raise SystemExit(1)
 print(f'PASS: {len(pages)} pages; links, anchors, local assets, canonical URLs, descriptions, JSON-LD, sitemap and llms.txt')

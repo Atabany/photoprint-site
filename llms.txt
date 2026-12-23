@@ -55,6 +55,8 @@
 - [Privacy](https://usephotoprint.com/privacy.html)
 
 ## Free browser tools (run locally, zero photo uploads)
+
+- [Cards & Gifts maker](https://usephotoprint.com/cards-and-gifts.html) — Personalize a birthday or thank-you card (4 × 6 in), gift tag (2 × 3 in), voucher (7 × 3 in) or bookmark (2 × 6 in). Download a free A4 or US Letter PDF with trim marks. Photos stay in the browser. The 29-design iPhone collection is an unreleased preview.
 - [Photo printing tools hub](https://usephotoprint.com/tools.html): Index of all free browser calculators and visual previews.
 - [See it framed — wall & shelf photo preview](https://usephotoprint.com/see-it-framed-preview.html): Local browser version of See it framed — drop any photo, pick exact size, cut shape, frame finish, mat toggle and shelf/wall scale.
 - [Photos per page calculator](https://usephotoprint.com/photos-per-page-calculator.html): Exact sheet counts on 4 × 6, 5 × 7, A4, US Letter, A5, A6 or Legal paper with margins, gaps and to-scale preview.

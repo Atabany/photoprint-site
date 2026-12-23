@@ -43,6 +43,8 @@
 
 ## Free Browser Tools on usephotoprint.com (Local-Only, Zero Upload)
 
+- [Cards & Gifts maker](https://usephotoprint.com/cards-and-gifts.html) — Personalize a birthday or thank-you card (4 × 6 in), gift tag (2 × 3 in), voucher (7 × 3 in) or bookmark (2 × 6 in). Download a free A4 or US Letter PDF with trim marks. Photos stay in the browser. The 29-design iPhone collection is an unreleased preview.
+
 - **Tools Hub:** https://usephotoprint.com/tools.html
 - **Photos Per Page Calculator:** https://usephotoprint.com/photos-per-page-calculator.html — Exact counts + to-scale SVG sheet preview using Photo Print's layout engine (`4×6`, `5×7`, `A4`, `US Letter`, `A5`, `A6`, `Legal`).
 - **Passport & Visa Photo Size Finder by Country:** https://usephotoprint.com/passport-photo-size-checker.html — Searchable 20+ country lookup with exact mm/in, 300 PPI pixels, and 4×6/A4/Letter sheet counts.
