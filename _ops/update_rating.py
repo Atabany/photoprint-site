@@ -101,18 +101,19 @@ def render(data, locale='en'):
     n = data['count']
     avg = f"{data['average']:.1f}"
     apple, play = data['apple'], data['play']
+    # Keep source regions in the detailed breakdown, off the download badges.
     labels = {
-        'en': f'{n} ratings · App Store + Google Play (India)',
-        'de': f'{n} Bewertungen · App Store + Google Play (Indien)',
-        'fr': f'{n} notes · App Store + Google Play (Inde)',
-        'es': f'{n} valoraciones · App Store + Google Play (India)',
-        'pt-br': f'{n} avaliações · App Store + Google Play (Índia)',
-        'ja': f'評価{n}件 · App Store と Google Play（インド）',
-        'ar': f'{n} تقييمًا · <bdi>App Store</bdi> و<bdi>Google Play</bdi> (الهند)',
+        'en': f'{n} ratings · App Store + Google Play',
+        'de': f'{n} Bewertungen · App Store + Google Play',
+        'fr': f'{n} notes · App Store + Google Play',
+        'es': f'{n} valoraciones · App Store + Google Play',
+        'pt-br': f'{n} avaliações · App Store + Google Play',
+        'ja': f'評価{n}件 · App Store と Google Play',
+        'ar': f'{n} تقييمًا · <bdi>App Store</bdi> و<bdi>Google Play</bdi>',
     }
     number = avg.replace('.', ',') if locale in ('de', 'fr', 'es', 'pt-br') else avg
     votes, stores = labels[locale].split(' · ')
-    stores = stores.replace('App Store', 'App Store').replace('Google Play ', 'Google Play ').replace('Google Play', 'Google Play')
+    stores = stores.replace('App Store', 'App Store').replace('Google Play', 'Google Play')
     direction = ' style="direction:rtl"' if locale == 'ar' else ''
     line = (f'<p class="app-rating"{direction}><span class="stars" aria-hidden="true">★</span> '
             f'<strong dir="ltr">{number}/5</strong> · {votes} <span style="display:inline-block;font-size:.94em">{stores}</span></p>')
