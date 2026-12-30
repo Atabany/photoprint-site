@@ -1,10 +1,10 @@
 {
- "count": 32,
+ "count": 33,
  "average": 4.8,
- "checked": "2026-12-23",
+ "checked": "2026-12-30",
  "apple": {
-  "count": 16,
-  "average": 4.5
+  "count": 17,
+  "average": 4.53
  },
  "storefronts": {
   "in": {
@@ -12,7 +12,7 @@
    "average": 5
   },
   "mx": {
-   "count": 1,
+   "count": 2,
    "average": 5
   },
   "ph": {
